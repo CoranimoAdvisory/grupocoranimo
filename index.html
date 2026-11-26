@@ -1,362 +1,907 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<title>Calendario de retención en la fuente 2026 | Coranimo Advisory</title>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e121a" media="(prefers-color-scheme: dark)">
+<title>Coránimo Advisory · Biblioteca de fórmulas de Excel</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#0B2A20;
-    --ink-2:#134335;
-    --ink-3:#1C5D49;
-    --cream:#FFFFFF;
-    --gold:#D4AF37;
-    --gold-soft:#F4C542;
-    --green:#4C9A6A;
-    --gray:#A9CFBE;
-    --line:#245A47;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:linear-gradient(180deg,#0E3327 0%,#081F17 100%);
-    font-family:Calibri, Candara, 'Segoe UI', Optima, Arial, sans-serif;
-    color:var(--cream);
-    padding:40px 16px 80px;
-    min-height:100vh;
-  }
-  .wrap{max-width:720px;margin:0 auto;}
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1b2130;--mu:#566074;--ac:#1b2130;--ac2:#e9edf5;--bd:#d8deea;--code:#1b2130;--bl:#3b82f6;--lk:#2563eb;--bf:#2563eb;--star:#facc15;--hv:#1b2130;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e121a;--card:#161c28;--tx:#eceff6;--mu:#9aa6bb;--ac:#34456b;--ac2:#1e2740;--bd:#283148;--code:#c5d3f2;--bl:#5b9bff;--lk:#7db0ff;--bf:#2f6fe0;--star:#fde047;--hv:#7c93c9}}
+:root[data-theme="dark"]{--bg:#0e121a;--card:#161c28;--tx:#eceff6;--mu:#9aa6bb;--ac:#34456b;--ac2:#1e2740;--bd:#283148;--code:#c5d3f2;--bl:#5b9bff;--lk:#7db0ff;--bf:#2f6fe0;--star:#fde047;--hv:#7c93c9}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+button{font-family:inherit}
+header{max-width:70rem;margin:auto;padding:2rem 1.25rem 1rem}
+.logo{display:flex;align-items:center;gap:.875rem;color:var(--tx);margin-bottom:1.25rem}.logo svg{width:3.25rem;height:3.25rem;flex:none}.logo b{display:block;font:800 1.875rem/1 Inter,system-ui,sans-serif;letter-spacing:-.02em}.logo small{display:block;margin-top:.4rem;font:700 .6875rem/1 Inter,system-ui,sans-serif;letter-spacing:.34em;color:var(--mu)}
+.topbn{background:var(--bf);color:#fff}
+.topbn .in{max-width:70rem;margin:auto;padding:1.25rem 1.25rem;display:flex;align-items:center}
+.topbn .logo{color:#fff;margin-bottom:0}.topbn .logo small{color:rgba(255,255,255,.8)}
+header{padding-top:1.5rem}
+h1{margin:0 0 .35rem;font-size:clamp(1.5rem,4vw,2.25rem);font-weight:700;letter-spacing:-.02em}h1 span{color:var(--bl)}header p{margin:0;color:var(--mu)}
+.pr{margin:1.25rem 0 .35rem;height:.4rem;background:var(--bd);border-radius:99px;overflow:hidden}#pg{height:100%;width:0;background:var(--bl);transition:width .4s}#pt{font-size:.8125rem;color:var(--mu)}
+.hb{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.875rem}.hb button,.ac button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:.55rem 1.1rem;border-radius:.75rem;font-size:.875rem;font-weight:500;cursor:pointer}.ac button:first-child,.pp{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:.75rem 1.25rem;max-width:70rem;margin:auto}
+.row{display:flex;gap:.625rem;flex-wrap:wrap;align-items:center}
+.sw{position:relative;flex:1;min-width:min(100%,14rem)}.sw input{width:100%;min-width:0;font-size:1rem;padding:.8rem 1rem .8rem 2.75rem;border:1px solid var(--bd);border-radius:.75rem;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23566074' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat .9rem center/1.1rem;color:var(--tx)}.sw input:focus{outline:2px solid var(--bl);outline-offset:1px}
+.sep{display:flex;border:1px solid var(--bd);border-radius:.75rem;overflow:hidden}.sep button{border:0;background:var(--card);color:var(--mu);padding:.7rem .9rem;font-family:ui-monospace,Menlo,Consolas,monospace;cursor:pointer}.sep button.on{background:var(--ac);color:#fff}
+#sg{position:absolute;left:0;right:0;top:calc(100% + .375rem);background:var(--card);border:1px solid var(--bd);border-radius:.75rem;box-shadow:0 10px 28px rgba(0,0,0,.18);display:none;z-index:30;overflow:hidden}#sg.on{display:block}
+.si{display:flex;flex-direction:column;gap:.1rem;padding:.6rem .9rem;cursor:pointer}.si.sel{background:var(--ac2)}.si span{font-size:.8125rem;color:var(--mu)}
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding:.625rem 0 .25rem}.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:.4rem .85rem;border-radius:99px;font-size:.8125rem;cursor:pointer}.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.4rem}.l1{background:#2e9e5b}.l2{background:#e3a72f}.l3{background:#d4483b}
+.meta{max-width:70rem;margin:auto;padding:1rem 1.25rem .35rem;color:var(--mu);font-size:.8125rem}
+main{max-width:70rem;margin:auto;padding:.5rem 1.25rem 2.5rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.875rem}
+.c{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:.625rem;padding:1rem;cursor:pointer;color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.04);animation:fi .3s both;transition:border-color .15s}.c:hover{border-color:var(--hv)}@keyframes fi{from{opacity:0}}
+.c.ok{box-shadow:inset .1875rem 0 0 var(--bl)}.best{border-color:var(--bl);box-shadow:0 0 0 1px var(--bl)}.best::after{content:"Mejor coincidencia";position:absolute;top:-.6rem;right:.75rem;background:var(--bf);color:#fff;font-size:.6875rem;font-weight:600;padding:.1rem .55rem;border-radius:99px}
+.n{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-weight:700}.st{cursor:pointer;color:var(--mu);display:inline-flex}.st.on{color:var(--star)}.st:hover{color:var(--star)}.st.on svg{fill:currentColor}
+code{display:block;margin:.65rem 0;padding:.55rem .7rem;background:var(--ac2);color:var(--code);border-radius:.5rem;font:.8125rem ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.d{color:var(--mu);font-size:.875rem}
+.c .d{flex:1 1 auto}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:auto;padding-top:.7rem;font-size:.75rem;color:var(--mu);min-height:2.4rem;box-sizing:content-box}
+.ft small{display:inline-flex;align-items:center;line-height:1}
+.cp{display:inline-flex;align-items:center;justify-content:center;line-height:1;color:var(--lk);background:transparent;font-weight:600;cursor:pointer;padding:.4rem .75rem;margin:-.4rem -.75rem -.4rem 0;border-radius:.5rem;user-select:none;transition:none;transform:none}
+.cp:hover,.cp:focus-visible{background:var(--bf);color:#fff}
+.cp:active{background:var(--bf);color:#fff}
+.e{grid-column:1/-1;text-align:center;color:var(--mu);padding:2.5rem 1rem}
+#md{position:fixed;inset:0;background:rgba(10,18,14,.6);display:none;align-items:center;justify-content:center;padding:1rem;z-index:50}#md.on{display:flex}#md{overscroll-behavior:contain}.bx{overscroll-behavior:contain}html.ml,html.ml body{overflow:hidden}html{scrollbar-gutter:stable}
+.bx{position:relative;background:var(--card);border-radius:.875rem;padding:1.5rem;max-width:34rem;width:100%;max-height:calc(100vh - 2rem);overflow:auto;animation:fi .25s}
+.bx h2{margin:.25rem 0 .4rem;font-size:1.5rem}.bx h3{margin:1.1rem 0 .4rem;font-size:.75rem;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}.bx small{color:var(--mu);font-size:.8125rem}.x{position:absolute;right:1rem;top:.75rem;cursor:pointer;font-size:1.125rem;color:var(--mu);padding:.25rem}
+.uses{margin:.2rem 0 .6rem;padding-left:1.1rem}.uses li{margin:.2rem 0}.ex2{margin:0;background:var(--ac2);border-left:3px solid var(--bl);padding:.65rem .85rem;border-radius:.375rem;font-size:.9rem}
+.xlw{overflow-x:auto}.xl{border-collapse:collapse;font:.8125rem ui-monospace,Menlo,monospace}.xl th{background:var(--ac2);color:var(--mu);font-weight:500;padding:.2rem .6rem}.xl td{border:1px solid var(--bd);padding:.2rem .6rem}
+.rs{background:var(--ac2);padding:.6rem .8rem;border-radius:.5rem;font-weight:600;color:var(--code);margin:0 0 .4rem}.tip{margin:1rem 0;color:var(--mu);font-size:.875rem}.st2{margin:.2rem 0 0;padding-left:1.25rem;font-size:.9rem}.st2 li{margin:.25rem 0}
+.ags{display:flex;gap:.4rem;flex-wrap:wrap}.ags span{background:var(--ac2);padding:.2rem .6rem;border-radius:.5rem;font:.8125rem ui-monospace,Menlo,monospace}.ags b{color:var(--lk)}
+.ac{display:flex;gap:.5rem;flex-wrap:wrap}
+.qo{display:grid;gap:.5rem;margin-top:.875rem}.qo button{padding:.75rem;border:1px solid var(--bd);border-radius:.75rem;background:var(--card);color:var(--tx);font-size:.9rem;font-family:ui-monospace,Menlo,monospace;cursor:pointer}.qo .good{background:#2e9e5b;border-color:#2e9e5b;color:#fff}.qo .bad{background:#b3261e;border-color:#b3261e;color:#fff}
+.pcols{margin-top:.9rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.3rem .75rem}.pf{display:grid;gap:.3rem}.bx label{display:flex;gap:.5rem;align-items:center;font-size:.9rem;cursor:pointer}.bx input[type=checkbox],.bx input[type=radio]{accent-color:var(--ac);width:1rem;height:1rem}
+.lk{border:0;background:none;color:var(--lk);font-size:.8125rem;cursor:pointer;padding:.15rem 1rem .15rem 0;font-weight:600}#pn:empty{display:none}.pac{margin-top:1.75rem}#pn{font-size:.875rem;color:var(--mu);margin:1rem 0 .6rem;line-height:1.55;border:1px solid var(--bd);border-radius:.6rem;padding:.7rem .85rem}#pn b{color:var(--tx)}#pn .pl{font-weight:600}
+footer{margin-top:1.5rem;background:var(--card);border-top:1px solid var(--bd)}
+.cf-cta{background:#1b2130;color:#fff}.cf-cta .in{max-width:70rem;margin:auto;padding:1.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap}
+.cf-cta h3{margin:0;font-size:1.25rem;font-weight:700;letter-spacing:-.01em}.cf-cta p{margin:.25rem 0 0;color:#c3cadb;font-size:.9375rem}
+.cf-btns{display:flex;gap:.5rem;flex-wrap:wrap}.cf-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1rem;border-radius:.75rem;font-size:.875rem;font-weight:600;text-decoration:none}
+.cf-btn.solid{background:#fff;color:#1b2130}.cf-btn.solid:hover{background:#e9edf5}.cf-btn.ghost{border:1px solid rgba(255,255,255,.4);color:#fff}.cf-btn.ghost:hover{background:rgba(255,255,255,.1)}
+.cf-bar{max-width:70rem;margin:auto;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;font-size:.8125rem;color:var(--mu)}
+footer .logo{margin:0;gap:.6rem}footer .logo svg{width:2.25rem;height:2.25rem}footer .logo b{font-size:1.25rem}footer .logo small{margin-top:.3rem;font-size:.5625rem}
+.tb{max-width:70rem;margin:auto;padding:.75rem 1.25rem 0;display:flex;gap:.75rem 1.25rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.seg{display:flex;gap:.5rem;flex-wrap:wrap}.seg button{display:inline-flex;align-items:center;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:.4rem .8rem;border-radius:99px;font-size:.8125rem;cursor:pointer}.seg button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.lvs{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.8125rem;color:var(--mu)}.lvs button{display:inline-flex;align-items:center;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:.4rem .8rem;border-radius:99px;font-size:.8125rem;cursor:pointer}.lvs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+button:focus-visible,.cf-btn:focus-visible{outline:2px solid var(--bl);outline-offset:2px}.chips{scrollbar-width:thin}#g.q .c,#g.sk .c{animation:none}#g.sk{min-height:100vh;min-height:100svh;align-content:start}.hb button,.seg button,.lvs button,.chip,.ac button,.sep,.qo button{transition:border-color .15s}.hb button:hover,.seg button:hover,.lvs button:hover,.chip:hover,.ac button:hover,.sep:hover,.qo button:not(:disabled):hover{border-color:var(--hv)}.c.act{border-color:var(--hv);box-shadow:0 0 0 1px var(--hv)}.hb button.act{background:var(--ac);border-color:var(--ac);color:#fff}
+#t{position:fixed;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,1.5rem);background:var(--ac);color:#fff;padding:.6rem 1.1rem;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;z-index:60;font-size:.875rem}#t.s{opacity:1;transform:translate(-50%,0)}
+.hn{margin:.4rem 0 0;font-size:.75rem;color:var(--mu)} header .hn{grid-column:1/-1;order:3} #ps{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body>*:not(#ps){display:none!important}body::before{display:none}body{background:#fff}#ps{display:block!important;color:#000;font:10pt/1.35 Inter,Arial,sans-serif}}
 
-  /* header */
-  .eyebrow{
-    font-size:13px;letter-spacing:4px;color:var(--gold);font-weight:bold;
-    text-transform:uppercase;margin-bottom:10px;
-  }
-  h1{
-    font-family:Calibri, Candara, 'Segoe UI', Optima, Arial, sans-serif;
-    font-size:38px;line-height:1.15;margin:0 0 10px;
-    background:linear-gradient(100deg,#F4C542 0%,#D4AF37 55%,#B8901F 100%);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    display:inline-block;
-    text-shadow:0 2px 18px rgba(212,175,55,0.25);
-  }
-  .sub{color:var(--gray);font-size:16px;margin:0 0 32px;max-width:520px;line-height:1.5;}
+/* === Ajustes de diseño y alineación === */
+:root{--h:2.25rem}
+.topbn .in{padding:.75rem 1.25rem;justify-content:space-between;gap:1rem}
+.topbn .logo svg{width:2.5rem;height:2.5rem}.topbn .logo b{font-size:1.5rem}.topbn .logo small{margin-top:.3rem;font-size:.625rem}
+.tb-cta{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:var(--h);padding:0 1rem;border-radius:.75rem;background:#fff;color:#1d4ed8;font-size:.875rem;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap}
+.tb-cta:hover{background:#e9edf5}.tb-cta:focus-visible{outline:2px solid #fff;outline-offset:2px}
+header{display:grid;grid-template-columns:1fr auto;column-gap:1.5rem;align-items:center;padding:1.25rem 1.25rem .5rem}
+header h1{grid-column:1;grid-row:1;margin:0 0 .25rem}
+header>p{grid-column:1;grid-row:2}
+header .hb{grid-column:2;grid-row:1/span 2;margin:0;align-self:center}
+header .pr{grid-column:1/-1;margin:.9rem 0 .3rem}
+header #pt{grid-column:1/-1}
+.hb button,.seg button,.lvs button,.chip{display:inline-flex;align-items:center;justify-content:center;min-height:var(--h);padding-top:0;padding-bottom:0;line-height:1;white-space:nowrap}
+.bar{padding:.625rem 1.25rem .25rem}
+.row{align-items:stretch}
+.sw input{min-height:2.75rem}
+.sepw{display:flex;align-items:center;gap:.5rem;font-size:.8125rem;color:var(--mu);white-space:nowrap}
+.sep{align-self:stretch;min-height:2.75rem}
+.sep button{display:flex;align-items:center;justify-content:center;min-width:2.75rem;padding:0 .9rem;line-height:1}
+.chips{flex-wrap:wrap;overflow:visible;gap:.5rem;padding:.625rem 0 .25rem}
+.tb{padding:.5rem 1.25rem 0}
+.lvs{gap:.5rem}
+.lvs button{border-color:var(--bd);background:var(--card);min-height:var(--h);padding-left:.8rem;padding-right:.8rem}
+.lvs button:hover{background:var(--card);border-color:var(--hv)}.lvs button.on:hover{background:var(--ac);border-color:var(--ac)}
+.lvs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.meta{padding:.6rem 1.25rem .25rem}
+.n{min-height:1.5rem}
+@media (max-width:43.75em){
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.sepw{width:100%;justify-content:flex-end}
+}
+@media (max-width:40em){
+header{grid-template-columns:1fr}
+header .hb{grid-column:1;grid-row:auto;margin-top:.75rem;order:-1}
+header .pr{order:1}header #pt{order:2}
+}
+/* === Ajustes v2 === */
+.topbn .in{padding:1.5rem 1.25rem}
+.topbn .logo svg{width:3rem;height:3rem}.topbn .logo b{font-size:1.75rem}.topbn .logo small{font-size:.6875rem}
+.catw{display:flex;align-items:stretch}
+.catw select{min-height:2.75rem;max-width:100%;padding:0 2.25rem 0 1rem;border:1px solid var(--bd);border-radius:.75rem;background:var(--card);color:var(--tx);font:500 .9375rem Inter,system-ui,sans-serif;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23566074' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;background-size:1rem}
+.catw select:hover{border-color:var(--hv)}.catw select:focus-visible{outline:2px solid var(--bl);outline-offset:1px}
+.cf-cta{background:var(--bf)}
+.cf-cta p{color:rgba(255,255,255,.85)}
+.cf-btn.solid{color:#1d4ed8}.cf-btn.solid:hover{background:#e9edf5}
+.cf-bar{padding:2rem 1.25rem}
+footer{margin-top:2rem}
+@media (max-width:43.75em){.catw{width:100%}.catw select{width:100%}}
+/* === Ajustes v3 === */
+.sw input{border-radius:99px;padding-left:3rem;background-position:1.1rem center;padding-right:1.25rem}
+#sg{border-radius:1.25rem}
+.hb button,.ac button,.cp,.sep,.sep button,.tb-cta,.cf-btn{border-radius:99px}
+.hb button,.sep button{padding-left:1.25rem;padding-right:1.25rem}
+.cp{margin:-.4rem 0;padding:.4rem 1rem;border:1px solid var(--bd)}
+.sep{overflow:hidden}
+.sepw{gap:0}
+.catw{position:relative;align-items:stretch}
+.dd{position:relative}
+.ddb{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;max-width:100%;padding:0 1rem 0 1.1rem;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--tx);font:600 .9375rem/1 Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .15s}
+.ddb:hover,.dd.open .ddb{background:var(--ac);border-color:var(--hv);color:#fff}
+.ddb:hover .ddi,.ddb:hover .ddc,.dd.open .ddb .ddi,.dd.open .ddb .ddc{color:#fff}
+.ddi{color:var(--bl);flex:none}.ddc{flex:none;color:var(--mu);transition:transform .2s}.dd.open .ddc{transform:rotate(180deg)}
+.ddt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.ddl{display:none;position:absolute;left:0;top:calc(100% + .5rem);z-index:35;min-width:100%;width:max-content;max-width:min(22rem,calc(100vw - 2.5rem));max-height:min(22rem,60vh);overflow-y:auto;padding:.375rem;background:var(--card);border:1px solid var(--bd);border-radius:1.25rem;box-shadow:0 16px 40px rgba(15,23,42,.18);scrollbar-width:thin}
+.dd.open .ddl{display:block;animation:fi .15s both}
+.ddo{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;border:0;background:transparent;color:var(--tx);padding:.65rem .85rem;border-radius:.875rem;font:500 .9rem/1.2 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.ddo em{font-style:normal;font-size:.75rem;color:var(--mu);background:var(--ac2);padding:.15rem .5rem;border-radius:99px}
+.ddo:hover,.ddo:focus-visible{background:var(--ac2);outline:none}
+.ddo.on{background:var(--bf);color:#fff}.ddo.on em{background:rgba(255,255,255,.22);color:#fff}
+.ddo:first-child{margin-bottom:.25rem}
+.cf-bar{padding:.625rem 1.25rem}
+footer .logo svg{width:1.75rem;height:1.75rem}footer .logo b{font-size:1.0625rem}footer .logo small{font-size:.5rem;margin-top:.2rem}
+footer{margin-top:2rem}
+@media (max-width:43.75em){.catw,.dd,.ddb{width:100%}.ddb .ddt{flex:1;text-align:left}.ddl{width:100%;max-width:none}}
+/* === Ajustes v5: estabilidad === */
+#g{min-height:100vh;min-height:100svh;align-content:start}
+#g.sk .c{animation:none}
+/* === Ajustes v4: alineación === */
+.sep{padding:2px}.sep button{border-radius:99px}
+.cf-btn{min-height:2.25rem;padding:0 1rem;justify-content:center;line-height:1}
+.cf-btn svg{width:16px;height:16px;flex:none}
+.cp:hover,.cp:focus-visible,.cp:active{border-color:var(--bf)}
+@media (max-width:43.75em){
+.sw{flex:1 0 100%}
+.catw{flex:1;min-width:0}
+.sepw{width:auto;justify-content:flex-end}
+}
+.iq{grid-column:1/-1;background:var(--ac2);border:1px solid var(--bd);border-radius:.75rem;padding:1rem}.iq b{display:block;margin-bottom:.5rem}.iq p{margin:.25rem 0 .5rem;color:var(--mu);font-size:.875rem}.iq .ob{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.5rem}.iq button{text-align:left;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:.625rem;padding:.6rem .8rem;font-size:.875rem;font-weight:600;cursor:pointer}.iq button small{display:block;margin-top:.2rem;font-weight:400;color:var(--mu);font-size:.78rem}.iq button:hover{border-color:var(--hv)}.iq .bk{font-weight:500;font-size:.8rem;margin-top:.25rem}
+/* === Modo oscuro nativo + zoom === */
+:root{color-scheme:light dark}:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sw input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa6bb' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E")}:root:not([data-theme="light"]) .c{box-shadow:none}}
+:root[data-theme="dark"] .sw input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa6bb' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E")}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overflow-x:clip}
+.row>*,.c,.sw,.catw,.dd{min-width:0}
+.topbn .in{flex-wrap:wrap}.hb{display:flex;flex-wrap:wrap;gap:.5rem}.lvs{flex-wrap:wrap}
+.tb-cta,.cf-btn{max-width:100%}.tb-cta svg,.cf-btn svg,.hb svg,.st svg,.ddi,.ddc{flex:none}.tb-cta svg,.cf-btn svg{overflow:visible;margin-left:1px}.tb-cta{overflow:visible}
+.cf-btn svg{width:1rem;height:1rem}.st svg{width:1.125rem;height:1.125rem}
+#g{grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+.n{flex-wrap:wrap}.n>span:first-child{min-width:0;overflow-wrap:anywhere}.ft{flex-wrap:wrap;gap:.4rem}
+code{max-width:100%;overflow-x:auto}
+.iq .ob{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.bx{max-width:min(34rem,100%);max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overflow-y:auto}
+#sg{max-height:min(60vh,22rem);overflow-y:auto}
+.ic{display:inline-flex;align-items:center;gap:.4rem;flex:none}
+.lr{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .55rem;border-radius:99px;background:var(--ac2);color:var(--lk);font-size:.7rem;font-weight:700;line-height:1.2;white-space:nowrap}.lr svg{width:.95rem;height:.95rem;flex:none}
+.seg button em{font-style:normal;margin-left:.45rem;padding:.1rem .45rem;border-radius:99px;background:var(--ac2);color:var(--mu);font-size:.72rem;font-weight:700;line-height:1.2}.seg button.on em{background:rgba(255,255,255,.22);color:#fff}
+@media (max-height:40em){.bar{position:static}}
+@media (max-width:24em){.hb button,.seg button,.lvs button,.tb-cta,.cf-btn,.ddb{white-space:normal;text-align:center;line-height:1.2;padding-top:.35rem;padding-bottom:.35rem}.hb button{flex:1 1 auto}.lr b{display:none}}
+.rs0{margin-top:.75rem;min-height:2.5rem;padding:0 1.25rem;border:0;border-radius:99px;background:var(--ac);color:#fff;font:600 .875rem Inter,system-ui,sans-serif;cursor:pointer}.rs0:hover{background:var(--bf)}
+/* === Alineación de tarjetas === */
+.n{flex-wrap:nowrap;align-items:center}.n>span:first-child{min-width:0}.st{flex:none}
+#g .c code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bx code{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
+@supports (container-type:inline-size){.c{container-type:inline-size}.n>span:first-child{font-size:min(1rem,6.3cqi)}}
+.c:hover:has(.cp:hover,.st:hover,.cp:active){border-color:var(--bd)}
 
-  /* dial */
-  .dial-card{
-    background:var(--ink);
-    border:1px solid var(--line);
-    border-radius:18px;
-    padding:24px;
-    margin-bottom:28px;
-  }
-  .dial-label{
-    font-family:Calibri, Candara, 'Segoe UI', Optima, Arial, sans-serif;font-size:19px;font-weight:bold;margin-bottom:14px;color:var(--cream);
-  }
-  .dial-label span{color:var(--gold);}
-  .digits{
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:10px;
-  }
-  .digit-btn{
-    aspect-ratio:1;
-    border-radius:50%;
-    border:2px solid transparent;
-    background:var(--ink-2);
-    color:var(--cream);
-    font-family:Calibri, Candara, 'Segoe UI', Optima, Arial, sans-serif;
-    font-size:22px;
-    font-weight:700;
-    cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
-    transition:transform .15s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
-  }
-  .digit-btn:hover{
-    background:var(--ink-3);
-    border-color:var(--gold-soft);
-    color:var(--gold-soft);
-    transform:translateY(-3px) scale(1.06);
-    box-shadow:0 8px 20px rgba(244,197,66,0.35);
-  }
-  .digit-btn.active{
-    background:var(--gold);
-    color:var(--ink);
-    border-color:var(--gold);
-    transform:scale(1.08);
-    box-shadow:0 6px 20px rgba(212,175,55,0.5);
-    animation:stamp .35s ease;
-  }
-  .digit-btn.active:hover{
-    background:var(--gold-soft);
-    border-color:var(--gold-soft);
-    color:var(--ink);
-    box-shadow:0 8px 24px rgba(244,197,66,0.55);
-  }
-  @keyframes stamp{
-    0%{transform:scale(1.35);}
-    60%{transform:scale(0.95);}
-    100%{transform:scale(1.08);}
-  }
-  .dial-hint{
-    margin-top:14px;font-size:13px;color:var(--gray);
-    opacity:1;transition:opacity .3s ease;
-  }
-  .dial-hint.hidden{opacity:0;height:0;margin:0;overflow:hidden;}
-
-  /* hero next deadline */
-  #hero{
-    display:none;
-    background:linear-gradient(135deg,var(--gold) 0%, #B8901F 100%);
-    border-radius:18px;
-    padding:26px 28px;
-    margin-bottom:28px;
-    color:var(--ink);
-    opacity:0;
-    transform:translateY(10px);
-    transition:opacity .5s ease, transform .5s ease;
-  }
-  #hero.show{display:block;opacity:1;transform:translateY(0);}
-  #hero .tag{font-size:12px;letter-spacing:2px;font-weight:bold;text-transform:uppercase;opacity:.75;}
-  #hero .big{font-family:Calibri, Candara, 'Segoe UI', Optima, Arial, sans-serif;font-size:32px;font-weight:bold;margin:6px 0 2px;}
-  #hero .days{font-size:15px;font-weight:bold;}
-  #hero .period{font-size:14px;opacity:.85;margin-top:6px;}
-
-  /* timeline */
-  #timeline{display:flex;flex-direction:column;gap:10px;}
-  .row{
-    display:flex;
-    align-items:center;
-    gap:16px;
-    background:var(--ink-2);
-    border:1px solid var(--line);
-    border-left:4px solid var(--line);
-    border-radius:12px;
-    padding:16px 18px;
-    opacity:0;
-    transform:translateX(-14px);
-    transition:opacity .4s ease, transform .4s ease, border-color .3s ease, background .3s ease;
-  }
-  .row.in{opacity:1;transform:translateX(0);}
-  .row.next{border-left-color:var(--gold-soft);background:linear-gradient(90deg, rgba(244,197,66,0.14) 0%, rgba(28,93,73,0.4) 100%);}
-  .row.past{opacity:.45;}
-  .row.past.in{opacity:.45;}
-
-  .row .date-block{
-    min-width:64px;text-align:center;
-  }
-  .row .day{
-    font-family:Calibri, Candara, 'Segoe UI', Optima, Arial, sans-serif;font-size:26px;font-weight:bold;color:var(--cream);line-height:1;
-  }
-  .row .month{
-    font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);margin-top:2px;
-  }
-  .row .info{flex:1;}
-  .row .period-name{font-size:15px;color:var(--cream);font-weight:bold;}
-  .row .period-sub{font-size:12.5px;color:var(--gray);margin-top:2px;}
-  .row .pill{
-    font-size:11px;font-weight:bold;padding:5px 10px;border-radius:20px;
-    text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;
-  }
-  .row.next .pill{background:var(--gold-soft);color:var(--ink);}
-  .row.past .pill{background:var(--ink);color:var(--gray);border:1px solid var(--line);}
-  .row:not(.next):not(.past) .pill{background:var(--ink);color:var(--gold);border:1px solid var(--gold);}
-
-  /* footer */
-  .actions{
-    display:none;
-    margin-top:24px;
-    gap:12px;
-  }
-  .actions.show{display:flex;flex-wrap:wrap;}
-  .btn{
-    flex:1;
-    min-width:180px;
-    padding:14px 18px;
-    border-radius:10px;
-    border:none;
-    font-family:Calibri, Candara, 'Segoe UI', Optima, Arial, sans-serif;
-    font-size:14px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:transform .15s ease, opacity .2s ease;
-  }
-  .btn:hover{transform:translateY(-2px);}
-  .btn.primary{background:var(--gold);color:var(--ink);}
-  .btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line);}
-
-  footer{
-    margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
-    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
-  }
-  footer .brand{font-family:Calibri, Candara, 'Segoe UI', Optima, Arial, sans-serif;font-weight:bold;font-size:16px;color:var(--cream);}
-  footer .tag2{font-size:13px;color:var(--gold);}
-  .note{font-size:12.5px;color:var(--gray);margin-top:14px;line-height:1.5;}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <h1>Calendario de retención<br>en la fuente 2026</h1>
-  <p class="sub">Marca el último dígito de tu NIT y descubre, mes a mes, cuándo declarar y pagar tu retención en la fuente.</p>
-
-  <div class="dial-card">
-    <div class="dial-label">Último dígito de tu <span>NIT</span></div>
-    <div class="digits" id="digits"></div>
-    <div class="dial-hint" id="hint">Toca un número para ver tus 12 fechas del año</div>
-  </div>
-
-  <div id="hero">
-    <div class="tag">Tu próxima fecha límite</div>
-    <div class="big" id="heroDate">—</div>
-    <div class="days" id="heroDays">—</div>
-    <div class="period" id="heroPeriod">—</div>
-  </div>
-
-  <div id="timeline"></div>
-
-  <div class="actions" id="actions">
-    <button class="btn primary" id="copyBtn">Copiar mis 12 fechas</button>
-    <button class="btn ghost" id="resetBtn">Elegir otro dígito</button>
-  </div>
-
-  <p class="note" id="copyNote"></p>
-
-  <footer>
-    <div>
-      <div class="brand">@grupocoranimo</div>
-    </div>
-    <div class="tag2" style="text-align:right;">Fuente: DIAN — Decreto 2229 de 2023</div>
-  </footer>
-</div>
-
+/* === Encabezado alineado: título + botones === */
+header h1{margin:0}
+header>p{margin-top:.4rem}
+header .hb{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;grid-column:2;grid-row:1;align-self:center;justify-self:end;margin:0}
+header .hb button{width:100%;padding-left:1.1rem;padding-right:1.1rem}
+@media (max-width:60em){
+header{grid-template-columns:1fr}
+header h1{grid-row:1}header>p{grid-row:2}
+header .hb{grid-column:1;grid-row:3;margin-top:.875rem;justify-self:stretch;order:0}
+header .pr{grid-row:4;order:0}header #pt{grid-row:5;order:0}header .hn{grid-row:6;order:0}
+}
+@media (max-width:40em){
+header .hb{grid-template-columns:repeat(2,1fr)}
+}
+/* === Nivel: control segmentado === */
+.lvs{gap:.6rem}
+.lvg{display:inline-flex;align-items:center;padding:2px;border:1px solid var(--bd);border-radius:99px;background:var(--card);max-width:100%}
+.lvs .lvg button{border:0;background:transparent;border-radius:99px;min-height:2rem;padding:0 .9rem;color:var(--tx);font-weight:500}
+.lvs .lvg button:hover{background:var(--ac2);border:0}
+.lvs .lvg button.on,.lvs .lvg button.on:hover{background:var(--ac);color:#fff;border:0}
+.lvs .lvg .dot{margin:0;width:.85rem;height:.85rem}
+:root{--pw:8.5rem}
+.sep{width:var(--pw);flex:none}.sep button{flex:1;padding-left:0;padding-right:0}
+.lvs{margin-left:auto}
+.lvg{width:var(--pw);flex-wrap:nowrap;justify-content:stretch;border-radius:99px}
+.lvs .lvg button{flex:1;min-width:0;padding:0}
+.fl{display:grid;gap:.4rem}.fl button{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.6rem .85rem;border:1px solid var(--bd);border-radius:.75rem;background:var(--card);color:var(--tx);font-size:.875rem;cursor:pointer;text-align:left}.fl button b{font-family:ui-monospace,Menlo,monospace;font-weight:600}.fl button span{color:var(--lk);font-size:.8125rem;font-weight:600;white-space:nowrap}.fl button:hover{border-color:var(--lk)}
+</style></head><body>
+<div class="topbn"><div class="in"><div class="logo notranslate" translate="no" role="img" aria-label="Coránimo Advisory"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="22" fill="none" stroke="currentColor" stroke-width="8"/><rect x="30" y="34" width="60" height="9" rx="4.5" fill="currentColor"/><rect x="30" y="56" width="60" height="9" rx="4.5" fill="currentColor"/><rect x="30" y="78" width="34" height="9" rx="4.5" fill="#bfdbfe"/></svg><div><b>coránimo</b><small>ADVISORY</small></div></div><a class="tb-cta" href="https://wa.me/573165784710?text=%C2%A1Hola%21%20Me%20interesa%20conocer%20c%C3%B3mo%20Cor%C3%A1nimo%20Advisory%20puede%20apoyarme%20con%20sus%20servicios.%20%C2%BFCu%C3%A1ndo%20podemos%20hablar%3F" target="_blank" rel="noopener" title="Escribir por WhatsApp"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="currentColor" aria-hidden="true" style="overflow:visible"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Hablemos</a></div></div><header><h1>Biblioteca de fórmulas de <span>Excel</span></h1><p>Busca la fórmula que necesitas y aprende a usarla con un ejemplo paso a paso.</p><div class="pr"><div id="pg"></div></div><div id="pt"></div><div class="hb"><button id="bq">Practicar</button><button id="bp">Imprimir</button><button id="bsv" type="button" title="Descarga un archivo con tus fórmulas aprendidas y favoritas">Guardar</button><button id="bld" type="button" title="Recupera tu progreso desde el archivo que guardaste">Cargar</button><input type="file" id="fl" accept=".json,application/json" hidden aria-label="Archivo de progreso"></div></header>
+<div class="bar"><div class="row"><div class="sw"><input id="q" type="search" autocomplete="off" placeholder="Cuéntame qué necesitas hacer…"><div id="sg"></div></div><div class="catw" id="ch"></div><div class="sepw"><div class="sep" title="Separador de argumentos"><button data-s=";" class="on">;</button><button data-s=",">,</button></div></div></div></div><div class="tb"><div class="seg" id="vw" role="group" aria-label="Ver fórmulas"></div><div class="lvs" id="lvb" role="group" aria-label="Filtrar por nivel"></div></div>
+<div class="meta" id="m"></div><main id="g"></main><footer><div class="cf-cta"><div class="in"><div><h3>¿Quieres aprender más?</h3><p>Cuéntanos qué necesitas y te ayudamos.</p></div><div class="cf-btns"><a class="cf-btn solid" href="https://wa.me/573165784710?text=%C2%A1Hola%21%20Me%20interesa%20conocer%20c%C3%B3mo%20Cor%C3%A1nimo%20Advisory%20puede%20apoyarme%20con%20sus%20servicios.%20%C2%BFCu%C3%A1ndo%20podemos%20hablar%3F" target="_blank" rel="noopener" title="Escribir por WhatsApp"><svg width="18" height="18" viewBox="-1 -1 26 26" fill="currentColor" aria-hidden="true" style="overflow:visible"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Contáctanos</a><a class="cf-btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=grupocoranimo@gmail.com&amp;su=Solicitud%20de%20informaci%C3%B3n%20sobre%20sus%20servicios&amp;body=Cordial%20saludo%2C%0A%0AMe%20interesa%20conocer%20c%C3%B3mo%20Cor%C3%A1nimo%20Advisory%20puede%20apoyarme%20con%20sus%20servicios.%20Agradecer%C3%ADa%20que%20me%20compartieran%20mayor%20informaci%C3%B3n%20al%20respecto.%0A%0AQuedo%20al%20pendiente%20de%20su%20respuesta.%0A%0ACordialmente%2C" target="_blank" rel="noopener" title="grupocoranimo@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Escribir por correo</a></div></div></div><div class="cf-bar"><div class="logo notranslate" translate="no" role="img" aria-label="Coránimo Advisory"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="22" fill="none" stroke="currentColor" stroke-width="8"/><rect x="30" y="34" width="60" height="9" rx="4.5" fill="currentColor"/><rect x="30" y="56" width="60" height="9" rx="4.5" fill="currentColor"/><rect x="30" y="78" width="34" height="9" rx="4.5" fill="#3b82f6"/></svg><div><b>coránimo</b><small>ADVISORY</small></div></div><span>© 2026 <span translate="no" class="notranslate">Coránimo Advisory</span></span></div></footer><div id="t">¡Fórmula copiada!</div><div id="md"></div><div id="ps"></div>
 <script>
-const months = [
-  {period:"Enero",      deadlineMonth:"Febrero",    monthNum:2,  year:2026, dates:{1:10,2:11,3:12,4:13,5:16,6:17,7:18,8:19,9:20,0:23}},
-  {period:"Febrero",    deadlineMonth:"Marzo",      monthNum:3,  year:2026, dates:{1:10,2:11,3:12,4:13,5:16,6:17,7:18,8:19,9:20,0:24}},
-  {period:"Marzo",      deadlineMonth:"Abril",      monthNum:4,  year:2026, dates:{1:13,2:14,3:15,4:16,5:20,6:21,7:22,8:23,9:24,0:27}},
-  {period:"Abril",      deadlineMonth:"Mayo",       monthNum:5,  year:2026, dates:{1:12,2:13,3:14,4:15,5:19,6:20,7:21,8:22,9:25,0:26}},
-  {period:"Mayo",       deadlineMonth:"Junio",      monthNum:6,  year:2026, dates:{1:10,2:11,3:12,4:16,5:17,6:18,7:19,8:22,9:23,0:24}},
-  {period:"Junio",      deadlineMonth:"Julio",      monthNum:7,  year:2026, dates:{1:9, 2:10,3:14,4:15,5:16,6:17,7:21,8:22,9:23,0:24}},
-  {period:"Julio",      deadlineMonth:"Agosto",     monthNum:8,  year:2026, dates:{1:12,2:13,3:14,4:18,5:19,6:20,7:21,8:24,9:25,0:26}},
-  {period:"Agosto",     deadlineMonth:"Septiembre", monthNum:9,  year:2026, dates:{1:9, 2:10,3:11,4:14,5:15,6:16,7:17,8:18,9:21,0:22}},
-  {period:"Septiembre", deadlineMonth:"Octubre",    monthNum:10, year:2026, dates:{1:9, 2:13,3:14,4:15,5:16,6:19,7:20,8:21,9:22,0:23}},
-  {period:"Octubre",    deadlineMonth:"Noviembre",  monthNum:11, year:2026, dates:{1:11,2:12,3:13,4:17,5:18,6:19,7:20,8:23,9:24,0:25}},
-  {period:"Noviembre",  deadlineMonth:"Diciembre",  monthNum:12, year:2026, dates:{1:10,2:11,3:14,4:15,5:16,6:17,7:18,8:21,9:22,0:23}},
-  {period:"Diciembre",  deadlineMonth:"Enero",      monthNum:1,  year:2027, dates:{1:13,2:14,3:15,4:18,5:19,6:20,7:21,8:22,9:25,0:26}}
+const RAW=`## 🧮 Básicas
+SUMA|=SUMA(A1:A10)|Suma un rango de celdas.
+PROMEDIO|=PROMEDIO(B2:B20)|Calcula el promedio.
+MAX|=MAX(C1:C50)|Devuelve el valor más alto.
+MIN|=MIN(C1:C50)|Devuelve el valor más bajo.
+CONTAR|=CONTAR(A1:A100)|Cuenta celdas con números.
+CONTARA|=CONTARA(A1:A100)|Cuenta celdas no vacías.
+CONTAR.BLANCO|=CONTAR.BLANCO(A1:A100)|Cuenta celdas vacías.
+REDONDEAR|=REDONDEAR(A1;2)|Redondea a N decimales.
+ABS|=ABS(A1)|Valor absoluto, sin signo.
+PRODUCTO|=PRODUCTO(A1:A5)|Multiplica todo un rango.
+## 🔀 Lógicas
+SI|=SI(A1>=60;"Aprobó";"Reprobó")|Devuelve un valor u otro según la condición.
+Y|=Y(A1>0;B1>0)|Verdadero si TODAS las condiciones se cumplen.
+O|=O(A1>0;B1>0)|Verdadero si AL MENOS una se cumple.
+NO|=NO(A1="")|Invierte verdadero y falso.
+SI.ERROR|=SI.ERROR(A1/B1;0)|Reemplaza cualquier error por un valor.
+SI.ND|=SI.ND(BUSCARV(A1;D:E;2;0);"No existe")|Reemplaza solo el error #N/A.
+SI anidado|=SI(A1>90;"A";SI(A1>70;"B";"C"))|Varias condiciones encadenadas.
+SI.CONJUNTO|=SI.CONJUNTO(A1>90;"A";A1>70;"B";VERDADERO;"C")|Alternativa limpia a los SI anidados.
+CAMBIAR|=CAMBIAR(A1;1;"Ene";2;"Feb";"Otro")|Cambia un valor por otro según una lista.
+XO|=XO(A1>0;B1>0)|Verdadero si se cumple solo UNA condición.
+## 🎯 Condicionales
+SUMAR.SI|=SUMAR.SI(A:A;"Ventas";B:B)|Suma si cumple un criterio.
+SUMAR.SI.CONJUNTO|=SUMAR.SI.CONJUNTO(C:C;A:A;"Cali";B:B;"2026")|Suma con varios criterios.
+CONTAR.SI|=CONTAR.SI(A:A;"Pagado")|Cuenta según un criterio.
+CONTAR.SI.CONJUNTO|=CONTAR.SI.CONJUNTO(A:A;"Cali";B:B;">100")|Cuenta con varios criterios.
+PROMEDIO.SI|=PROMEDIO.SI(A:A;"Cali";B:B)|Promedio con un criterio.
+PROMEDIO.SI.CONJUNTO|=PROMEDIO.SI.CONJUNTO(C:C;A:A;"Cali";B:B;">0")|Promedio con varios criterios.
+MAX.SI.CONJUNTO|=MAX.SI.CONJUNTO(C:C;A:A;"Cali")|Máximo que cumple criterios.
+MIN.SI.CONJUNTO|=MIN.SI.CONJUNTO(C:C;A:A;"Cali")|Mínimo que cumple criterios.
+SUMAPRODUCTO|=SUMAPRODUCTO(B2:B10;C2:C10)|Multiplica rangos y suma (cantidad × precio).
+SUBTOTALES|=SUBTOTALES(9;B2:B100)|Suma solo las filas visibles tras filtrar.
+## 🔎 Búsqueda
+BUSCARV|=BUSCARV(A1;D:F;3;0)|Busca en la primera columna y trae un dato a la derecha.
+BUSCARH|=BUSCARH(A1;A1:Z3;2;0)|Como BUSCARV, pero en horizontal.
+BUSCARX|=BUSCARX(A1;D:D;F:F;"No existe")|Búsqueda moderna, en cualquier dirección.
+COINCIDIR|=COINCIDIR("Cali";A:A;0)|Posición de un valor dentro de un rango.
+INDICE|=INDICE(B:B;5)|Devuelve el valor en una posición.
+INDICE + COINCIDIR|=INDICE(B:B;COINCIDIR(E1;A:A;0))|Búsqueda flexible que también mira a la izquierda.
+ELEGIR|=ELEGIR(2;"Rojo";"Verde";"Azul")|Elige un valor según su número de orden.
+DESREF|=DESREF(A1;2;3)|Desplaza una referencia filas y columnas.
+INDIRECTO|=INDIRECTO("Hoja2!A1")|Convierte un texto en referencia.
+FILA|=FILA(A5)|Número de fila de una celda.
+COLUMNA|=COLUMNA(C1)|Número de columna de una celda.
+TRANSPONER|=TRANSPONER(A1:A5)|Convierte filas en columnas y viceversa.
+## ✂️ Texto
+CONCATENAR|=CONCATENAR(A1;" ";B1)|Une textos (también sirve el &).
+UNIRCADENAS|=UNIRCADENAS(", ";VERDADERO;A1:A5)|Une un rango con un separador.
+IZQUIERDA|=IZQUIERDA(A1;3)|Primeros N caracteres.
+DERECHA|=DERECHA(A1;4)|Últimos N caracteres.
+EXTRAE|=EXTRAE(A1;4;3)|Extrae desde una posición.
+LARGO|=LARGO(A1)|Cuenta los caracteres.
+ESPACIOS|=ESPACIOS(A1)|Quita los espacios sobrantes.
+MAYUSC|=MAYUSC(A1)|Todo en mayúsculas.
+MINUSC|=MINUSC(A1)|Todo en minúsculas.
+NOMPROPIO|=NOMPROPIO(A1)|Primera letra de cada palabra en mayúscula.
+SUSTITUIR|=SUSTITUIR(A1;"-";"")|Reemplaza un texto por otro.
+REEMPLAZAR|=REEMPLAZAR(A1;1;3;"XXX")|Reemplaza por posición.
+ENCONTRAR|=ENCONTRAR("@";A1)|Posición de un texto (distingue mayúsculas).
+HALLAR|=HALLAR("@";A1)|Posición de un texto (no distingue mayúsculas).
+TEXTO|=TEXTO(A1;"dd/mm/yyyy")|Da formato a números o fechas.
+VALOR|=VALOR(A1)|Convierte texto en número.
+## 📅 Fechas
+HOY|=HOY()|Fecha de hoy.
+AHORA|=AHORA()|Fecha y hora actual.
+AÑO|=AÑO(A1)|Extrae el año.
+MES|=MES(A1)|Extrae el mes.
+DIA|=DIA(A1)|Extrae el día.
+FECHA|=FECHA(2026;11;18)|Arma una fecha con año, mes y día.
+DIAS|=DIAS(B1;A1)|Días entre dos fechas.
+SIFECHA|=SIFECHA(A1;HOY();"Y")|Años, meses o días completos entre fechas.
+DIAS.LAB|=DIAS.LAB(A1;B1)|Días hábiles entre dos fechas.
+FIN.MES|=FIN.MES(A1;0)|Último día del mes.
+DIASEM|=DIASEM(A1;2)|Día de la semana (1 = lunes).
+NUM.DE.SEMANA|=NUM.DE.SEMANA(A1)|Número de semana del año.
+## 💰 Financieras
+PAGO|=PAGO(B1;B2;-B3)|Cuota fija de un préstamo (tasa, plazo, monto).
+PAGOINT|=PAGOINT(B1;1;B2;-B3)|Parte de la cuota que son intereses.
+PAGOPRIN|=PAGOPRIN(B1;1;B2;-B3)|Parte de la cuota que abona a capital.
+VA|=VA(B1;B2;-B3)|Valor actual de una inversión.
+VF|=VF(B1;B2;-B3)|Valor futuro de aportes periódicos.
+TASA|=TASA(B2;-B3;B4)|Tasa de interés por periodo.
+NPER|=NPER(B1;-B3;B4)|Número de periodos para pagar o ahorrar.
+VNA|=VNA(B1;C2:C6)+C1|Valor neto actual de flujos de caja.
+TIR|=TIR(C1:C6)|Tasa interna de retorno.
+SLN|=SLN(B1;B2;B3)|Depreciación en línea recta.
+SYD|=SYD(B1;B2;B3;1)|Depreciación por suma de dígitos.
+DDB|=DDB(B1;B2;B3;1)|Depreciación de saldo doble decreciente.
+## 📊 Matemática y estadística
+MEDIANA|=MEDIANA(A1:A20)|Valor central de un conjunto.
+MODA.UNO|=MODA.UNO(A1:A20)|Valor que más se repite.
+DESVEST.M|=DESVEST.M(A1:A20)|Desviación estándar de una muestra.
+K.ESIMO.MAYOR|=K.ESIMO.MAYOR(A1:A20;3)|El tercer valor más alto.
+JERARQUIA.EQV|=JERARQUIA.EQV(A1;A$1:A$20)|Posición (ranking) de un valor.
+RESIDUO|=RESIDUO(A1;2)|Resto de una división (par o impar).
+ENTERO|=ENTERO(A1)|Parte entera de un número.
+POTENCIA|=POTENCIA(A1;2)|Eleva un número a una potencia.
+RAIZ|=RAIZ(A1)|Raíz cuadrada.
+ALEATORIO.ENTRE|=ALEATORIO.ENTRE(1;100)|Número entero al azar.
+## ⚡ Dinámicas (Excel 365)
+FILTRAR|=FILTRAR(A2:C100;B2:B100="Cali")|Devuelve solo las filas que cumplen.
+ORDENAR|=ORDENAR(A2:A100;1)|Ordena un rango automáticamente.
+ORDENARPOR|=ORDENARPOR(A2:B100;B2:B100;-1)|Ordena según otra columna.
+UNICOS|=UNICOS(A2:A100)|Lista sin duplicados.
+SECUENCIA|=SECUENCIA(10)|Genera una lista de números.
+APILARV|=APILARV(A1:B5;D1:E5)|Junta rangos uno debajo del otro.
+LET|=LET(x;A1*2;x+10)|Guarda un cálculo con nombre y lo reutiliza.
+TEXTODIVIDIR|=TEXTODIVIDIR(A1;" ")|Separa un texto en columnas.`;
+let quiet=0,cat="Todas",vw="Todas",lf=0,sep=";",D=[],cats=[];
+RAW.split("\n").forEach(l=>{if(l.startsWith("## ")){cats.push(l.slice(3))}else{const p=l.split("|");D.push({k:cats[cats.length-1],n:p[0],f:p[1],d:p[2]})}});
+const $=id=>document.getElementById(id);
+function chips(){$("ch").innerHTML=["Todas",...cats].map(c=>`<button class="chip${c===cat?" on":""}" data-c="${c}">${c==="Todas"?"✨ Todas":c}</button>`).join("")}
+function F(f){return sep===","?f.replace(/;/g,","):f}
+function render(){const q=$("q").value.trim().toLowerCase();
+const r=D.filter(x=>(cat==="Todas"||x.k===cat)&&(!q||(x.n+x.f+x.d+x.k).toLowerCase().includes(q)));
+$("m").textContent=r.length+" de "+D.length+" fórmulas";
+$("g").innerHTML=r.length?r.map(x=>`<button class="c" data-f="${F(x.f).replace(/"/g,"&quot;")}"><div class="n">${x.n}<small>${x.k.replace(/^\S+\s/,"")}</small></div><code>${F(x.f).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</code><div class="d">${x.d}</div></button>`).join(""):'<div class="e">No encontré fórmulas con esa búsqueda 🤔</div>'}
+function toast(){const t=$("t");t.classList.add("s");setTimeout(()=>t.classList.remove("s"),1300)}
+function copy(s){const fb=()=>{const a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()};
+try{navigator.clipboard.writeText(s).catch(fb)}catch(e){fb()}toast()}
+$("g").onclick=e=>{const b=e.target.closest(".c");if(b)copy(b.dataset.f)};
+$("ch").onclick=e=>{const b=e.target.closest(".chip");if(b){cat=b.dataset.c;chips();render()}};
+document.querySelector(".sep").onclick=e=>{const b=e.target.closest("button");if(!b)return;sep=b.dataset.s;document.querySelectorAll(".sep button").forEach(x=>x.classList.toggle("on",x===b));render()};
+const BAS=new Set("SUMA PROMEDIO MAX MIN CONTAR CONTARA CONTAR.BLANCO REDONDEAR ABS PRODUCTO SI Y O NO CONTAR.SI SUMAR.SI HOY AHORA AÑO MES DIA FECHA MAYUSC MINUSC NOMPROPIO LARGO IZQUIERDA DERECHA FILA COLUMNA".split(" "));
+const AVA=new Set("DESREF INDIRECTO SUMAPRODUCTO LET TEXTODIVIDIR APILARV ORDENARPOR VNA TIR SYD DDB XO CAMBIAR SI.CONJUNTO DESVEST.M SIFECHA".split(" "));
+const EMP="SUMA PROMEDIO REDONDEAR SI SI.ERROR CONTAR.SI SUMAR.SI BUSCARV CONCATENAR HOY".split(" ");
+const LN=["","Básico","Intermedio","Avanzado"],lv=x=>BAS.has(x.n)?1:AVA.has(x.n)?3:2;
+const CT=["Pruébala primero en una celda sola y luego arrastra la fórmula.","Si el resultado no es el esperado, prueba cada condición por separado.","Fija los rangos con F4 (por ejemplo $A$1:$A$10) antes de copiar hacia abajo.","Usa 0 o FALSO al final para búsquedas exactas.","Los textos siempre van entre comillas dobles.","Las fechas son números de serie: dale formato de fecha a la celda.","Mantén los signos: pagos en negativo y dinero recibido en positivo.","Revisa que tus datos sean números y no texto.","Requiere Excel 365 o 2021; el resultado se derrama en las celdas vecinas."];
+const EX={SUMA:["10/30/50","90","Atajo: Alt + = suma la columna al instante."],PROMEDIO:["8/6/10","8","Ignora celdas vacías y texto, pero sí cuenta los ceros."],SI:["45/72/90","Reprobó, Aprobó, Aprobó (con nota mínima 60)","Cierra siempre el paréntesis y pon los textos entre comillas."],"SUMAR.SI":["Ventas,100/Gastos,40/Ventas,80","180 (suma solo \"Ventas\")","El rango del criterio y el de suma deben tener el mismo tamaño."],"CONTAR.SI":["Pagado/Pendiente/Pagado","2","Usa comodines: \"Ca*\" cuenta todo lo que empiece por Ca."],BUSCARV:["101,Ana,5/102,Luis,7/103,Marta,9","Buscando 102 en la columna 3 → 7","El 0 final pide coincidencia exacta; sin él puede traer datos equivocados."],BUSCARX:["101,Ana/102,Luis","Luis","No existe antes de Excel 2021: allí usa BUSCARV."],"INDICE + COINCIDIR":["Ana,5/Luis,7/Marta,9","Buscando Luis → 7","Es más flexible que BUSCARV y mira columnas a la izquierda."],"SI.ERROR":["10,2/8,0","5 y 0 (en vez de #¡DIV/0!)","No lo uses en todo: puede esconder errores reales."],CONCATENAR:["Ana,Pérez","Ana Pérez","El operador & es más corto: =A1&\" \"&B1"],REDONDEAR:["3,14159","3,14","Cambia el valor real, no solo cómo se ve."],HOY:["","La fecha de hoy, se actualiza sola","Para una fecha fija usa Ctrl + ;"],SUMAPRODUCTO:["3,20/2,15/5,10","3×20 + 2×15 + 5×10 = 140","Calcula totales de ventas sin columna auxiliar."],FILTRAR:["Cali,100/Bogotá,50/Cali,80","Devuelve las 2 filas de Cali","Solo en Excel 365 y 2021."],UNICOS:["Cali/Bogotá/Cali","Cali, Bogotá","Combínala con ORDENAR para listas limpias."],SIFECHA:["","Años completos entre dos fechas (ideal para la edad)","Es una función oculta: no sale en el autocompletado, pero funciona."],PAGO:["","La cuota mensual del préstamo","La tasa debe ser del mismo periodo que el plazo (tasa mensual si pagas por meses)."],"DIAS.LAB":["","Días hábiles, sin sábados ni domingos","Agrega un rango de festivos como tercer argumento."],TEXTO:["","18/11/2026","Perfecta para unir fechas o montos dentro de una frase."],SUBTOTALES:["","Suma solo lo visible tras filtrar","El 9 suma; usa 1 para promedio y 2 para contar."],ESPACIOS:["","Quita los espacios dobles y de los bordes","Arregla BUSCARV que no encuentran datos por espacios invisibles."]};
+const Q=[["Sumar solo las ventas de Cali","SUMAR.SI",["SUMA","CONTAR.SI"]],["Traer el precio de un producto desde otra tabla","BUSCARV",["REDONDEAR","DIAS"]],["Evitar que aparezca #¡DIV/0!","SI.ERROR",["ABS","VALOR"]],["Contar cuántas facturas dicen Pagado","CONTAR.SI",["SUMAR.SI","PROMEDIO"]],["Quitar espacios sobrantes de un texto","ESPACIOS",["SUSTITUIR","LARGO"]],["Calcular la cuota mensual de un crédito","PAGO",["VA","TIR"]],["Mostrar solo las filas que cumplen una condición","FILTRAR",["ORDENAR","SECUENCIA"]],["Saber los días hábiles entre dos fechas","DIAS.LAB",["DIAS","HOY"]]];
+let S={d:[],f:[]},cur=null,qi=0,qs=0,qo=[],qm=[],xf=null,rh="";
+try{S=JSON.parse(localStorage.getItem("fx"))||S}catch(e){}
+const sv=()=>{try{localStorage.setItem("fx",JSON.stringify(S))}catch(e){}},tg=(a,n)=>{const i=a.indexOf(n);i<0?a.push(n):a.splice(i,1)},esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function match(x){if(cat==="Todas")return 1;if(cat==="⭐ Empieza aquí")return EMP.includes(x.n);if(cat==="❤️ Favoritas")return S.f.includes(x.n);const l=LN.indexOf(cat);return l>0?lv(x)===l:x.k===cat}
+function chips(){$("ch").innerHTML=["Todas","⭐ Empieza aquí","❤️ Favoritas",...LN.slice(1),...cats].map(c=>`<button class="chip${c===cat?" on":""}" data-c="${c}">${c==="Todas"?"✨ Todas":c}</button>`).join("")}
+function prog(){vc();$("pg").style.width=S.d.length+"%";$("pt").textContent=S.d.length+" de 100 aprendidas"}
+function render(){const q=$("q").value.trim().toLowerCase(),r=D.filter(x=>match(x)&&(!q||(x.n+x.f+x.d+x.k).toLowerCase().includes(q)));
+$("m").textContent=r.length+" de "+D.length+" fórmulas";
+$("g").innerHTML=r.length?r.map((x,i)=>{const dn=S.d.includes(x.n);return `<div class="c${dn?" ok":""}" data-n="${x.n}" style="animation-delay:${Math.min(i,12)*30}ms"><div class="n"><span>${dn?"✅ ":""}${x.n}</span><span class="st" data-a="f">${S.f.includes(x.n)?"❤️":"🤍"}</span></div><code>${esc(F(x.f))}</code><div class="d">${x.d}</div><div class="ft"><small>${LN[lv(x)]}</small><span class="cp" data-a="c">Copiar</span></div></div>`}).join(""):'<div class="e">No encontré fórmulas con esa búsqueda 🤔</div>';prog()}
+function ar(f){const s=f.slice(f.indexOf("(")+1,f.lastIndexOf(")")),o=[];let d=0,t="",q=0;for(const c of s){if(c=='"')q=!q;if(!q&&c=="(")d++;if(!q&&c==")")d--;if(!q&&!d&&c==";")o.push(t),t="";else t+=c}if(t)o.push(t);return o}
+function det(x){cur=x;const e=EX[x.n]||["","",""],a=ar(x.f);let g="";if(e[0]){const R=e[0].split("/").map(r=>r.split(",")),w=Math.max(...R.map(r=>r.length));g=`<table class="xl"><tr><th></th>${[...Array(w)].map((_,i)=>`<th>${"ABCDEF"[i]}</th>`).join("")}</tr>${R.map((r,i)=>`<tr><th>${i+1}</th>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`}
+$("md").innerHTML=`<div class="bx"><span class="x" data-a="x">✕</span><small>${LN[lv(x)]} · ${x.k}</small><h2>${x.n}</h2><p class="d">${x.d}</p><code>${esc(F(x.f))}</code>${a.length?`<h3>Argumentos</h3><div class="ags">${a.map((y,i)=>`<span><b>${i+1}</b> ${esc(y)}</span>`).join("")}</div>`:""}${g?`<h3>Ejemplo</h3>${g}`:""}${e[1]?`<p class="rs">➜ ${e[1]}</p>`:""}<div class="tip">💡 ${e[2]||CT[cats.indexOf(x.k)]}</div><div class="ac"><button data-a="c">📋 Copiar</button><button data-a="f">${S.f.includes(x.n)?"❤️ Quitar":"🤍 Favorita"}</button><button data-a="d">${S.d.includes(x.n)?"↩ Pendiente":"✅ Ya me la sé"}</button></div></div>`;$("md").className="on"}
+function qn(){const M=$("md");if(qi>=Q.length){M.innerHTML=`<div class="bx"><span class="x" data-a="x">✕</span><h2>${qs>=6?"🏆":"💪"} ${qs}/${Q.length}</h2><p class="d">${qs>=6?"¡Excelente! Ya manejas lo esencial de Excel.":"Buen intento. Repasa la ruta Empieza aquí y vuelve a probar."}</p><div class="ac"><button data-a="r">🔁 Reintentar</button></div></div>`;return}
+const q=Q[qi];qo=[q[1],...q[2]].sort(()=>Math.random()-.5);M.innerHTML=`<div class="bx"><span class="x" data-a="x">✕</span><small>Pregunta ${qi+1} de ${Q.length}</small><h2>¿Qué fórmula usarías para ${q[0].charAt(0).toLowerCase()+q[0].slice(1)}?</h2><div class="qo">${qo.map((o,i)=>`<button data-o="${i}">${o}</button>`).join("")}</div></div>`;M.className="on"}
+function quiz(){cur=null;qi=0;qs=0;qn()}
+$("g").onclick=e=>{const c=e.target.closest(".c");if(!c)return;const x=D.find(y=>y.n===c.dataset.n),a=e.target.dataset.a;if(a==="f"){tg(S.f,x.n);sv();quiet=1;render()}else if(a==="c")copy(F(x.f));else det(x)};
+$("md").onclick=e=>{const t=e.target,a=t.dataset.a;if(t===$("md")||a==="x"){$("md").className="";return}
+if(t.dataset.o!==undefined){const i=+t.dataset.o,q=Q[qi];$("md").querySelectorAll(".qo button").forEach((b,j)=>{b.disabled=true;if(qo[j]===q[1])b.classList.add("good");else if(j===i)b.classList.add("bad")});if(qo[i]===q[1])qs++;setTimeout(()=>{qi++;qn()},900);return}
+if(a==="r")return quiz();if(!cur)return;if(a==="c")copy(F(cur.f));if(a==="f"){tg(S.f,cur.n);sv();tgl(a,t)}if(a==="d"){tg(S.d,cur.n);sv();tgl(a,t)}};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("md").className=""});
+$("bq").onclick=quiz;$("bp").onclick=()=>{try{window.print()}catch(e){}};
+
+const G={n:"10/30/50/20",v:"Cali,100/Bogotá,50/Cali,80/Medellín,70",p:"101,Ana,5/102,Luis,7/103,Marta,9",w:"10/90/30/20/50",c:"Ana,5/Luis,7/Marta,9",f:"Tasa mensual,2%/Meses,12/Préstamo,5000000",d:"18/11/2026",l:"Bogotá/Cali/Medellín",pg:"Pagado/Pendiente/Pagado/Pagado",ca:"Cali,100,2025/Bogotá,50,2026/Cali,80,2026/Cali,60,2026",dp:"Costo,10000000/Valor residual,1000000/Vida útil (años),5"};
+const X2={};`SUMA|n|=SUMA(A1:A4)|110|Suma 10 + 30 + 50 + 20.
+PROMEDIO|n|=PROMEDIO(A1:A4)|27,5|Suma 110 y la divide entre 4 números.
+MAX|n|=MAX(A1:A4)|50|Encuentra el número más grande.
+MIN|n|=MIN(A1:A4)|10|Encuentra el número más pequeño.
+CONTAR|10/Hola/30/20|=CONTAR(A1:A4)|3|Cuenta solo los números; "Hola" no cuenta.
+CONTARA|10/Hola//20|=CONTARA(A1:A4)|3|Cuenta todo lo que tenga algo escrito; ignora la celda vacía.
+CONTAR.BLANCO|10/Hola//20|=CONTAR.BLANCO(A1:A4)|1|Cuenta las celdas vacías (solo A3).
+REDONDEAR|1267|=REDONDEAR(A1;-2)|1300|El -2 redondea a centenas. Con 0 redondea al entero; con 2, a dos decimales.
+ABS|-15|=ABS(A1)|15|Quita el signo negativo.
+PRODUCTO|2/3/5|=PRODUCTO(A1:A3)|30|Multiplica 2 × 3 × 5.
+SI|45/72/90|=SI(A1>=60;"Aprobó";"Reprobó")|Reprobó|¿45 es mayor o igual a 60? No, así que muestra el 3.er argumento.
+Y|70,8|=Y(A1>=60;B1>=5)|VERDADERO|Se cumplen las dos: 70 ≥ 60 y 8 ≥ 5. Si falla una, da FALSO.
+O|40,8|=O(A1>=60;B1>=5)|VERDADERO|La primera falla pero la segunda se cumple, y con una basta.
+NO|Ana|=NO(A1="")|VERDADERO|A1 no está vacía (FALSO) y NO lo invierte.
+SI.ERROR|10,0|=SI.ERROR(A1/B1;"Sin dato")|Sin dato|10 ÷ 0 daría #¡DIV/0!; SI.ERROR lo cambia por tu texto.
+SI.ND|c|=SI.ND(BUSCARV("Pedro";A1:B3;2;0);"No está")|No está|Pedro no existe en la lista; el error #N/A se reemplaza por tu texto.
+SI anidado|85|=SI(A1>90;"A";SI(A1>70;"B";"C"))|B|85 no pasa de 90, pero sí de 70 → B.
+SI.CONJUNTO|85|=SI.CONJUNTO(A1>90;"A";A1>70;"B";VERDADERO;"C")|B|Revisa en orden y devuelve el resultado de la primera condición verdadera.
+CAMBIAR|2|=CAMBIAR(A1;1;"Ene";2;"Feb";"Otro")|Feb|A1 vale 2, así que devuelve el texto que sigue al 2.
+XO|70,2|=XO(A1>=60;B1>=5)|VERDADERO|Solo se cumple una (70 ≥ 60); XO exige que sea exactamente una.
+SUMAR.SI|v|=SUMAR.SI(A1:A4;"Cali";B1:B4)|180|Suma las ventas (B) solo donde la ciudad (A) es Cali: 100 + 80.
+SUMAR.SI.CONJUNTO|ca|=SUMAR.SI.CONJUNTO(B1:B4;A1:A4;"Cali";C1:C4;2026)|140|Suma ventas de Cali Y del año 2026: 80 + 60.
+CONTAR.SI|pg|=CONTAR.SI(A1:A4;"Pagado")|3|Cuenta cuántas celdas dicen Pagado.
+CONTAR.SI.CONJUNTO|v|=CONTAR.SI.CONJUNTO(A1:A4;"Cali";B1:B4;">90")|1|Filas de Cali con ventas mayores a 90: solo la de 100.
+PROMEDIO.SI|v|=PROMEDIO.SI(A1:A4;"Cali";B1:B4)|90|Promedio de las ventas de Cali: (100 + 80) ÷ 2.
+PROMEDIO.SI.CONJUNTO|ca|=PROMEDIO.SI.CONJUNTO(B1:B4;A1:A4;"Cali";C1:C4;2026)|70|Cali y 2026: 80 y 60, su promedio es 70.
+MAX.SI.CONJUNTO|v|=MAX.SI.CONJUNTO(B1:B4;A1:A4;"Cali")|100|La venta más alta de Cali.
+MIN.SI.CONJUNTO|v|=MIN.SI.CONJUNTO(B1:B4;A1:A4;"Cali")|80|La venta más baja de Cali.
+SUMAPRODUCTO|3,20/2,15/5,10|=SUMAPRODUCTO(A1:A3;B1:B3)|140|Multiplica fila por fila (3×20 + 2×15 + 5×10) y suma todo.
+SUBTOTALES|n|=SUBTOTALES(9;A1:A4)|110|El 9 significa suma. Si filtras la tabla, suma solo lo que queda visible.
+BUSCARV|p|=BUSCARV(102;A1:C3;3;0)|7|Busca 102 en la primera columna y trae la columna 3. El 0 exige coincidencia exacta.
+BUSCARH|101,102,103/Ana,Luis,Marta|=BUSCARH(102;A1:C2;2;0)|Luis|Busca 102 en la fila 1 y trae lo que hay en la fila 2.
+BUSCARX|101,Ana/102,Luis/103,Marta|=BUSCARX(102;A1:A3;B1:B3;"No existe")|Luis|Busca 102 en A y devuelve lo que está al lado, en B.
+COINCIDIR|l|=COINCIDIR("Cali";A1:A3;0)|2|Cali está en la posición 2 de la lista.
+INDICE|l|=INDICE(A1:A3;3)|Medellín|Devuelve el elemento número 3.
+INDICE + COINCIDIR|c|=INDICE(B1:B3;COINCIDIR("Luis";A1:A3;0))|7|COINCIDIR halla que Luis es el 2.º; INDICE trae el 2.º de la columna B.
+ELEGIR||=ELEGIR(2;"Rojo";"Verde";"Azul")|Verde|Elige la opción número 2 de la lista.
+DESREF|1,2,3/4,5,6/7,8,9|=DESREF(A1;2;1)|8|Parte de A1, baja 2 filas y se mueve 1 columna: llega a B3.
+INDIRECTO|B1,Hola|=INDIRECTO(A1)|Hola|A1 contiene el texto "B1"; INDIRECTO lo vuelve referencia y trae el contenido de B1.
+FILA||=FILA(A5)|5|Dice en qué número de fila está la celda.
+COLUMNA||=COLUMNA(C1)|3|C es la columna número 3.
+TRANSPONER|1/2/3|=TRANSPONER(A1:A3)|1 · 2 · 3 (en horizontal)|Gira la lista: lo que estaba en columna pasa a fila.
+CONCATENAR|Ana,Pérez|=CONCATENAR(A1;" ";B1)|Ana Pérez|Une A1, un espacio y B1.
+UNIRCADENAS|l|=UNIRCADENAS(", ";VERDADERO;A1:A3)|Bogotá, Cali, Medellín|Une todo el rango separado por coma y espacio.
+IZQUIERDA|COL-2026|=IZQUIERDA(A1;3)|COL|Toma los primeros 3 caracteres.
+DERECHA|COL-2026|=DERECHA(A1;4)|2026|Toma los últimos 4 caracteres.
+EXTRAE|COL-2026|=EXTRAE(A1;5;4)|2026|Desde el carácter 5, toma 4.
+LARGO|Excel|=LARGO(A1)|5|Cuenta cuántos caracteres tiene.
+ESPACIOS|  Ana   Pérez |=ESPACIOS(A1)|Ana Pérez|Quita espacios al inicio, al final y los dobles.
+MAYUSC|ana pérez|=MAYUSC(A1)|ANA PÉREZ|Convierte todo a mayúsculas.
+MINUSC|ANA PÉREZ|=MINUSC(A1)|ana pérez|Convierte todo a minúsculas.
+NOMPROPIO|juan DAVID|=NOMPROPIO(A1)|Juan David|Primera letra de cada palabra en mayúscula.
+SUSTITUIR|300-456-789|=SUSTITUIR(A1;"-";"")|300456789|Cambia cada guion por nada.
+REEMPLAZAR|123456|=REEMPLAZAR(A1;1;3;"XXX")|XXX456|Desde la posición 1, reemplaza 3 caracteres por XXX.
+ENCONTRAR|ana@mail.com|=ENCONTRAR("@";A1)|4|La @ es el 4.º carácter (distingue mayúsculas de minúsculas).
+HALLAR|Ana@Mail.com|=HALLAR("mail";A1)|5|Halla "mail" aunque esté escrito "Mail".
+TEXTO|46344|=TEXTO(A1;"dd/mm/yyyy")|18/11/2026|Excel guarda las fechas como números (46344); TEXTO las muestra con el formato que pidas.
+VALOR|250|=VALOR(A1)+10|260|Si 250 está guardado como texto, VALOR lo vuelve número para poder operar.
+HOY||=HOY()|18/11/2026|Muestra la fecha de hoy y se actualiza sola cada día.
+AHORA||=AHORA()|18/11/2026 10:30|Fecha y hora actuales; cambian cada vez que Excel recalcula.
+AÑO|d|=AÑO(A1)|2026|Extrae el año de la fecha.
+MES|d|=MES(A1)|11|Extrae el número del mes.
+DIA|d|=DIA(A1)|18|Extrae el día.
+FECHA||=FECHA(2026;11;18)|18/11/2026|Arma una fecha con año, mes y día por separado.
+DIAS|01/11/2026,18/11/2026|=DIAS(B1;A1)|17|Fecha final menos fecha inicial.
+SIFECHA|15/03/1995|=SIFECHA(A1;HOY();"Y")|31|Años completos desde el nacimiento hasta hoy (al 18/11/2026). "M" da meses y "D" días.
+DIAS.LAB|09/11/2026,20/11/2026|=DIAS.LAB(A1;B1)|10|Cuenta de lunes a viernes, sin los fines de semana.
+FIN.MES|d|=FIN.MES(A1;0)|30/11/2026|Último día del mes de A1. Con 1, sería el del mes siguiente.
+DIASEM|d|=DIASEM(A1;2)|3|Con tipo 2 el lunes es 1; el miércoles es 3.
+NUM.DE.SEMANA|d|=NUM.DE.SEMANA(A1)|47|Dice en qué semana del año cae la fecha.
+PAGO|f|=PAGO(B1;B2;-B3)|472.798|Cuota fija mensual de un préstamo de $5.000.000 a 12 meses con 2% mensual.
+PAGOINT|f|=PAGOINT(B1;1;B2;-B3)|100.000|En la cuota 1 los intereses son el 2% de la deuda ($5.000.000).
+PAGOPRIN|f|=PAGOPRIN(B1;1;B2;-B3)|372.798|De la cuota 1, esto abona a capital: 472.798 − 100.000.
+VA|Tasa mensual,2%/Meses,12/Cuota,472798|=VA(B1;B2;-B3)|≈ 5.000.000|Cuánto préstamo puedes pagar con cuotas de 472.798 durante 12 meses.
+VF|Tasa mensual,1%/Meses,12/Ahorro mensual,100000|=VF(B1;B2;-B3)|1.268.250|Ahorrando 100.000 al mes durante 12 meses al 1% mensual.
+TASA|Meses,12/Cuota,472798/Préstamo,5000000|=TASA(A1;-B2;B3)|≈ 2%|Calcula la tasa mensual que tiene ese préstamo.
+NPER|Tasa mensual,2%/Cuota,472798/Préstamo,5000000|=NPER(B1;-B2;B3)|12|Cuántos meses tardas en pagar el préstamo con esa cuota.
+VNA|Tasa,10%/Inversión,-1000/Año 1,600/Año 2,600|=VNA(B1;B3:B4)+B2|≈ 41|Trae los flujos futuros a valor de hoy y les resta la inversión. Si es positivo, conviene.
+TIR|-1000/600/600|=TIR(A1:A3)|≈ 13%|La rentabilidad anual del proyecto: invierte 1.000 y recibe 600 + 600.
+SLN|dp|=SLN(B1;B2;B3)|1.800.000|Depreciación anual igual: (10.000.000 − 1.000.000) ÷ 5 años.
+SYD|dp|=SYD(B1;B2;B3;1)|3.000.000|Depreciación del año 1; es la más alta y baja cada año.
+DDB|dp|=DDB(B1;B2;B3;1)|4.000.000|Depreciación acelerada del año 1: 10.000.000 × 2 ÷ 5.
+MEDIANA|w|=MEDIANA(A1:A5)|30|Ordenados (10, 20, 30, 50, 90) el del medio es 30.
+MODA.UNO|5/7/5/9/5/7|=MODA.UNO(A1:A6)|5|El 5 es el que más se repite (3 veces).
+DESVEST.M|2/4/6|=DESVEST.M(A1:A3)|2|Mide cuánto se alejan los datos de su promedio (4).
+K.ESIMO.MAYOR|w|=K.ESIMO.MAYOR(A1:A5;2)|50|El 2.º número más grande (el 1.º es 90).
+JERARQUIA.EQV|w|=JERARQUIA.EQV(A3;A1:A5)|3|El 30 (A3) es el 3.º más grande: 90, 50, 30.
+RESIDUO|7|=RESIDUO(A1;2)|1|Resto de 7 ÷ 2. Si da 0 el número es par; si da 1, impar.
+ENTERO|8.9|=ENTERO(A1)|8|Se queda con la parte entera, sin decimales.
+POTENCIA|5|=POTENCIA(A1;3)|125|5 × 5 × 5.
+RAIZ|81|=RAIZ(A1)|9|Raíz cuadrada: 9 × 9 = 81.
+ALEATORIO.ENTRE||=ALEATORIO.ENTRE(1;100)|Ej.: 47|Un entero al azar entre 1 y 100; cambia cada vez que Excel recalcula.
+FILTRAR|v|=FILTRAR(A1:B4;A1:A4="Cali")|Cali 100 · Cali 80|Muestra solo las filas donde la ciudad es Cali.
+ORDENAR|30/10/20|=ORDENAR(A1:A3;1)|10 · 20 · 30|El 1 ordena de menor a mayor (con -1, al revés).
+ORDENARPOR|Ana,30/Luis,10/Marta,20|=ORDENARPOR(A1:B3;B1:B3;1)|Luis 10 · Marta 20 · Ana 30|Ordena las filas según la columna B.
+UNICOS|Cali/Bogotá/Cali/Bogotá/Medellín|=UNICOS(A1:A5)|Cali · Bogotá · Medellín|Elimina los repetidos.
+SECUENCIA||=SECUENCIA(5)|1 · 2 · 3 · 4 · 5|Genera una lista de números hacia abajo.
+APILARV|Ana,Luis/Marta,Pedro|=APILARV(A1:A2;B1:B2)|Ana · Marta · Luis · Pedro|Pone la columna B debajo de la A.
+LET|10|=LET(x;A1*2;x+5)|25|Guarda A1 × 2 con el nombre x (20) y luego le suma 5.
+TEXTODIVIDIR|Ana Pérez Gómez|=TEXTODIVIDIR(A1;" ")|Ana · Pérez · Gómez (3 celdas)|Separa el texto en cada espacio.`.split("\n").forEach(l=>{const p=l.split("|");X2[p[0]]={g:p[1],f:p[2],r:p[3],e:p[4]}});
+D.forEach(x=>{if(X2[x.n])x.f=X2[x.n].f});
+function det(x){cur=x;const w=X2[x.n]||{g:"",f:x.f,r:"",e:""},t=(EX[x.n]||[])[2]||CT[cats.indexOf(x.k)],a=ar(w.f);let g="";
+if(w.g){const R=(G[w.g]||w.g).split("/").map(r=>r.split(",")),n=Math.max(...R.map(r=>r.length));g=`<table class="xl"><tr><th></th>${[...Array(n)].map((_,i)=>`<th>${"ABCDEF"[i]}</th>`).join("")}</tr>${R.map((r,i)=>`<tr><th>${i+1}</th>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`}
+let k=0;const h=s=>`<h3>${++k} · ${s}</h3>`;
+$("md").innerHTML=`<div class="bx"><span class="x" data-a="x">✕</span><small>${LN[lv(x)]} · ${x.k}</small><h2>${x.n}</h2><p class="d">${x.d}</p>${g?h("Tus datos en Excel")+g:""}${h("Escribes en una celda")}<code>${esc(F(w.f))}</code>${h("Excel te responde")}<p class="rs">➜ ${w.r}</p><p class="d">🧠 ${w.e}</p>${a.length>1?`<h3>Qué significa cada parte</h3><div class="ags">${a.map((y,i)=>`<span><b>${i+1}</b> ${esc(y)}</span>`).join("")}</div>`:""}<div class="tip">💡 ${t}</div><div class="ac"><button data-a="c">📋 Copiar</button><button data-a="f">${S.f.includes(x.n)?"❤️ Quitar":"🤍 Favorita"}</button><button data-a="d">${S.d.includes(x.n)?"↩ Pendiente":"✅ Ya me la sé"}</button></div></div>`;$("md").className="on"}
+
+const STOP=new Set("quiero quisiera quisiero deseo desearia busco buscando necesito necesitaria requiero requerimos requiere necesita una uno unas unos formula formulas funcion funciones que para por con sin como cual cuales puedo puede podria podrias sirva sirve hacer hago hacerlo saber mis mas muy los las del este esta ese esa algo cosa cosas excel ayude ayuda ayudar ayudame ayudan ayudas permita permite permitan tengo tener tenga tienen hay del ver quien donde cuando cuanto favor por favor poder usar utilizar usando obtener calcular calcula calcule calculo calculos sobre entre desde hacia mediante ejemplo dame dime muestrame mostrar lograr alguna alguno algun una unas".split(" "));
+/* ===== BUSCADOR DE FRASE LIBRE =====
+   KW: por cada fórmula, frases y sinónimos con los que la gente describe la necesidad (separados por coma).
+   Para mejorar el buscador, solo agrega frases aquí; no hay que tocar el código de abajo. */
+const KW={
+SUMA:"sumar,total,totalizar,acumulado,sumar columna,suma de valores,cuanto suma",
+PROMEDIO:"promedio,media,promediar,nota promedio,en promedio",
+MAX:"maximo,mayor valor,numero mas alto,el mejor,tope,venta mas alta",
+MIN:"minimo,menor valor,numero mas bajo,el peor,mas barato",
+CONTAR:"contar numeros,cuantos numeros,cantidad de datos numericos,conteo",
+CONTARA:"contar llenas,contar con datos,cuantas celdas tienen algo,contar texto,conteo de registros,cuantos clientes,cuantos registros",
+"CONTAR.BLANCO":"celdas vacias,en blanco,sin dato,faltantes,pendientes de llenar,huecos",
+REDONDEAR:"redondear,decimales,aproximar,quitar decimales,centenas,miles,redondeo",
+ABS:"valor absoluto,quitar signo negativo,sin signo,volver positivo,diferencia sin negativo",
+PRODUCTO:"multiplicar,producto,multiplicacion,por todo el rango,iva,impuesto,porcentaje,descuento,recargo",
+SI:"condicion,si pasa entonces,aprobo reprobo,etiqueta,decidir,cumple o no,comision,mostrar texto segun valor,validar",
+Y:"todas las condiciones,ambas condiciones,y ademas,varias condiciones a la vez,cumplir todo",
+O:"alguna condicion,al menos una,cualquiera de,una u otra",
+NO:"negar,invertir,contrario,que no este vacio",
+"SI.ERROR":"evitar error,ocultar error,quitar error,dividir entre cero,error de division,reemplazar error,sin errores,quitar errores",
+"SI.ND":"error no disponible,no encontrado,no existe en la lista,buscarv da error",
+"SI anidado":"varias condiciones encadenadas,rangos de notas,niveles,escalas,categorias por rango,si dentro de si",
+"SI.CONJUNTO":"varios casos,tabla de rangos,calificar por rangos,clasificar por niveles,alternativa a si anidado",
+CAMBIAR:"cambiar codigo por nombre,traducir valores,numero a nombre de mes,equivalencia,reemplazar por lista",
+XO:"una sola condicion,solo una,exclusiva",
+"SUMAR.SI":"sumar solo,sumar por ciudad,sumar por categoria,sumar con condicion,sumar ventas de,total por cliente,sumar si cumple",
+"SUMAR.SI.CONJUNTO":"sumar con varias condiciones,sumar por ciudad y ano,sumar por dos criterios,total por mes y vendedor",
+"CONTAR.SI":"contar pagados,contar segun criterio,cuantos dicen,contar repetidos,duplicados,cuantas veces aparece,frecuencia,contar facturas,cuantos clientes de una ciudad",
+"CONTAR.SI.CONJUNTO":"contar con varios criterios,contar por dos condiciones,cuantos cumplen ambas",
+"PROMEDIO.SI":"promedio por ciudad,promedio con condicion,promedio de un grupo",
+"PROMEDIO.SI.CONJUNTO":"promedio con varios criterios,promedio por ciudad y ano",
+"MAX.SI.CONJUNTO":"maximo con condicion,mayor venta de un vendedor,mas alto por grupo",
+"MIN.SI.CONJUNTO":"minimo con condicion,menor venta por grupo,mas bajo por categoria",
+SUMAPRODUCTO:"cantidad por precio,multiplicar y sumar,total de factura,ventas totales,multiplicar columnas y sumar,ponderado",
+SUBTOTALES:"sumar solo visibles,filtrado,despues de filtrar,subtotal,ignorar filas ocultas",
+BUSCARV:"buscar,traer,jalar,cedula,llave,traer dato,traer precio,otra tabla,otra hoja,cruzar tablas,unir tablas,vlookup,consultar,jalar informacion,relacionar tablas,buscar por codigo,combinar tablas",
+BUSCARH:"buscar en horizontal,buscar en fila,hlookup,tabla horizontal",
+BUSCARX:"buscar moderno,buscar a la izquierda,xlookup,reemplazo de buscarv,cruzar tablas,unir tablas,traer dato",
+COINCIDIR:"posicion,en que fila esta,ubicar,donde esta,numero de fila de un valor,match",
+INDICE:"valor en posicion,elemento numero,index",
+"INDICE + COINCIDIR":"buscar a la izquierda,buscar flexible,alternativa buscarv,index match,cruzar tablas,unir tablas,traer dato",
+ELEGIR:"elegir opcion,segun numero,menu de opciones,escoger",
+DESREF:"referencia desplazada,rango dinamico,moverse celdas,offset",
+INDIRECTO:"referencia desde texto,nombre de hoja variable,hoja dinamica,celda a partir de texto",
+FILA:"numero de fila,numerar filas,fila actual",
+COLUMNA:"numero de columna,letra columna",
+TRANSPONER:"voltear,girar tabla,filas a columnas,columnas a filas,rotar",
+CONCATENAR:"unir,juntar,pegar,combinar textos,nombre y apellido,unir columnas,unir celdas,concatenar,mezclar,armar frase,codigo y nombre",
+UNIRCADENAS:"unir lista,juntar rango,unir con coma,unir con separador,unir muchas celdas,textjoin,juntar varias,unir celdas con coma",
+IZQUIERDA:"primeras letras,primeros caracteres,sacar prefijo,iniciales,primer digito,left",
+DERECHA:"ultimas letras,ultimos caracteres,ultimos digitos,sacar final,right",
+EXTRAE:"extraer,sacar parte,cortar texto,sacar del medio,subcadena,mid",
+LARGO:"cuantos caracteres,longitud,largo del texto,contar letras,validar longitud",
+ESPACIOS:"quitar espacios,espacios sobrantes,limpiar texto,espacios dobles,trim,limpiar datos",
+MAYUSC:"mayusculas,todo en mayusculas,pasar a mayusculas,upper",
+MINUSC:"minusculas,todo en minusculas,correos en minusculas,lower",
+NOMPROPIO:"nombre propio,primera letra mayuscula,capitalizar,arreglar nombres,nombres bien escritos",
+SUSTITUIR:"reemplazar texto,cambiar guion,quitar guiones,quitar caracter,borrar caracter,limpiar telefono,cambiar una palabra,eliminar simbolo",
+REEMPLAZAR:"reemplazar por posicion,ocultar digitos,censurar,enmascarar,cambiar los primeros",
+ENCONTRAR:"posicion de un texto,donde esta la arroba,buscar caracter,distinguir mayusculas,find",
+HALLAR:"posicion de texto,buscar dentro de texto,sin distinguir mayusculas,search,contiene",
+TEXTO:"dar formato,formato de fecha,formato moneda,mostrar numero como,fecha en texto,poner bonito,convertir fecha a texto,formato de numero,mes en letras,mostrar con ceros,moneda",
+VALOR:"texto a numero,numero guardado como texto,convertir en numero,no suma porque es texto,numeros con comillas",
+HOY:"fecha de hoy,fecha actual,dia de hoy",
+AHORA:"hora actual,fecha y hora,now,reloj,sello de tiempo",
+"AÑO":"ano de una fecha,sacar el ano,extraer ano",
+MES:"mes de una fecha,sacar el mes,extraer mes,agrupar por mes",
+DIA:"dia de una fecha,sacar el dia,extraer dia",
+FECHA:"armar fecha,crear fecha,unir dia mes ano,construir fecha",
+DIAS:"dias entre fechas,cuantos dias faltan,diferencia de fechas,restar fechas,dias transcurridos,mora",
+SIFECHA:"edad,antiguedad,anos cumplidos,tiempo transcurrido,cuantos anos tiene,meses entre fechas,tiempo en la empresa",
+"DIAS.LAB":"dias habiles,habiles,laborales,sin fines de semana,sin domingos,festivos,plazo de entrega",
+"FIN.MES":"ultimo dia del mes,fin de mes,vencimiento,cierre mensual,cuantos dias tiene el mes",
+DIASEM:"dia de la semana,es lunes,que dia cae,fin de semana,sabado o domingo",
+"NUM.DE.SEMANA":"numero de semana,semana del ano,agrupar por semana",
+PAGO:"cuota,prestamo,credito,hipoteca,cuanto pago al mes,cuota mensual,financiar,libranza,pmt",
+PAGOINT:"intereses de la cuota,cuanto pago de intereses,interes del mes",
+PAGOPRIN:"deuda,saldo de la deuda,cuanto debo,abono a capital,capital de la cuota,amortizacion,cuanto abono",
+VA:"valor presente,valor actual,cuanto puedo prestar,cuanto vale hoy,descontar",
+VF:"ahorro,ahorrar,valor futuro,cuanto tendre,aportes mensuales,meta de ahorro,inversion futura,cdt",
+TASA:"tasa de interes,que interes cobran,tasa del prestamo,rate",
+NPER:"cuantos meses,cuantas cuotas,plazo,en cuanto tiempo pago,cuanto tardo",
+VNA:"valor neto actual,vale la pena el proyecto,evaluar inversion,flujos de caja,npv,descontar flujos",
+TIR:"tasa interna de retorno,rentabilidad del proyecto,rendimiento de inversion,irr,flujos de caja",
+SLN:"depreciacion,depreciar activo,linea recta,activo fijo,vida util",
+SYD:"depreciacion decreciente,suma de digitos,activo fijo",
+DDB:"depreciacion acelerada,saldo doble,activo fijo",
+MEDIANA:"valor central,punto medio,mitad de los datos",
+"MODA.UNO":"el que mas se repite,valor mas frecuente,moda,mas comun",
+"DESVEST.M":"desviacion estandar,variabilidad,dispersion,que tan dispersos",
+"K.ESIMO.MAYOR":"segundo mayor,tercer mayor,top 3,los mejores,podio",
+"JERARQUIA.EQV":"ranking,puesto,posicion en la lista,clasificacion,que lugar ocupa,rank",
+RESIDUO:"par o impar,resto de division,sobrante,multiplo,cada n filas,modulo",
+ENTERO:"parte entera,truncar,sin decimales",
+POTENCIA:"elevar,al cuadrado,al cubo,exponente",
+RAIZ:"raiz cuadrada,sqrt",
+"ALEATORIO.ENTRE":"al azar,aleatorio,sorteo,rifa,numero random,ganador",
+FILTRAR:"mostrar solo,filtrar filas,extraer los que cumplen,lista filtrada,solo los de,filter,sacar registros",
+ORDENAR:"ordenar,alfabetico,de menor a mayor,sort,clasificar lista",
+ORDENARPOR:"ordenar segun otra columna,ordenar tabla por columna,sort by",
+UNICOS:"sin duplicados,quitar repetidos,valores unicos,lista sin repetir,unique,eliminar duplicados,duplicados,repetidos",
+SECUENCIA:"lista de numeros,numerar,autonumerar,del 1 al,generar numeros,consecutivo",
+APILARV:"unir tablas,juntar rangos,pegar un rango debajo de otro,combinar tablas,consolidar,apilar,unir hojas,unir listas",
+LET:"guardar calculo,variable,reutilizar calculo,formula mas corta,nombrar calculo",
+TEXTODIVIDIR:"separar,dividir texto,partir texto,nombre y apellido en dos columnas,separar por coma,texto en columnas,split"
+};
+const KX={"SI.ND":"comparar dos listas,que falta en la otra lista,cuales no estan,conciliar","CONTAR.SI":"comparar dos listas,esta repetido,cuantas veces aparece,ver si existe","COINCIDIR":"comparar dos listas,ver si existe","BUSCARX":"comparar dos listas,conciliar","PAGOPRIN":"cuanto me deben,saldo pendiente,cuentas por cobrar,cartera","SUMAR.SI":"cuanto me debe cada cliente,total por cliente,total por vendedor,total por producto","SUMA":"total,totalizar,acumular","PRODUCTO":"multiplicar,multiplicacion"};
+for(const k in KX)KW[k]=(KW[k]?KW[k]+",":"")+KX[k];
+const FAM=[
+{v:"unir juntar combinar pegar mezclar fusionar consolidar",q:"¿Qué quieres unir?",i:[
+["Textos o celdas (nombre + apellido…)","texto nombre apellido celda palabra columna frase correo codigo","CONCATENAR,UNIRCADENAS","Con & o CONCATENAR juntas varias celdas en una; UNIRCADENAS une un rango con separador."],
+["Dos tablas por un dato en común","tabla hoja dato cedula codigo llave informacion base archivo","BUSCARV,BUSCARX,INDICE + COINCIDIR","Cruzas por una llave (código, cédula) y traes columnas de otra tabla."],
+["Listas una debajo de otra","lista rango debajo hoja consolidar tabla","APILARV","Apila rangos con las mismas columnas en una sola lista."],
+["Día, mes y año en una fecha","fecha dia mes ano","FECHA","Arma una fecha real desde tres números."]]},
+{v:"comparar contrastar conciliar verificar cruzar",q:"¿Qué quieres comparar?",i:[
+["Dos listas (qué falta en una)","lista falta otra faltan existe esta columna","BUSCARV,SI.ND,CONTAR.SI,COINCIDIR","Busca cada dato en la otra lista: si da #N/A o 0, no existe."],
+["Dos valores (¿son iguales?)","igual numero texto celda iguales diferencia","SI,ABS","SI(A1=B1;…) responde; ABS mide la diferencia sin signo."],
+["Dos fechas","fecha dias plazo","DIAS,SIFECHA,DIAS.LAB","Calcula cuántos días o años hay entre ellas."]]},
+{v:"quitar eliminar borrar limpiar",q:"¿Qué quieres quitar?",i:[
+["Espacios sobrantes","espacio texto sobrante doble","ESPACIOS","Deja un solo espacio entre palabras y borra los de los extremos."],
+["Un carácter o palabra (guion, punto…)","guion caracter simbolo palabra punto telefono letra","SUSTITUIR,REEMPLAZAR","Cambia un texto por otro; déjalo vacío para borrarlo."],
+["Filas repetidas","repetido duplicado fila lista","UNICOS","Devuelve la lista sin duplicados."],
+["Decimales","decimal decimales","REDONDEAR,ENTERO","Redondea o corta la parte decimal."]]},
+{v:"buscar encontrar traer jalar consultar ubicar",q:"¿Qué quieres buscar?",i:[
+["Un dato en otra tabla (precio, nombre…)","tabla hoja precio dato codigo cedula otra","BUSCARV,BUSCARX,INDICE + COINCIDIR","Buscas por una llave y traes la columna que necesitas."],
+["En qué fila está un valor","posicion fila ubicacion","COINCIDIR","Devuelve el número de posición del valor."],
+["Una palabra dentro de un texto","palabra texto letra caracter arroba dentro","HALLAR,ENCONTRAR","Dan la posición de un texto dentro de otro."],
+["Valores repetidos","repetido duplicado lista","UNICOS,CONTAR.SI","UNICOS saca la lista sin repetidos; CONTAR.SI te dice cuántas veces aparece cada uno."]]},
+{v:"separar dividir partir cortar",q:"¿Qué quieres separar o dividir?",i:[
+["Un texto en columnas (nombre / apellido)","texto nombre apellido columna coma palabra","TEXTODIVIDIR,IZQUIERDA,EXTRAE","TEXTODIVIDIR parte por un separador; IZQUIERDA y EXTRAE sacan un trozo."],
+["Números (÷)","numero division cifra","SI.ERROR","Usa el operador /  →  =A1/B1. Si B1 puede ser 0: =SI.ERROR(A1/B1;0)"]]},
+{v:"contar",q:"¿Qué quieres contar?",i:[
+["Celdas con números","numero valor monto","CONTAR","Cuenta solo celdas numéricas."],
+["Los que cumplen una condición","condicion cumplen ciudad estado pagado criterio","CONTAR.SI,CONTAR.SI.CONJUNTO","Cuenta según uno o varios criterios."],
+["Celdas vacías o con datos","vacia blanco lleno dato registro","CONTARA,CONTAR.BLANCO","CONTARA cuenta las llenas; CONTAR.BLANCO las vacías."]]},
+{v:"sumar total totalizar acumular",q:"¿Qué quieres sumar?",i:[
+["Todo un rango","rango columna todo","SUMA","Suma todas las celdas del rango."],
+["Solo lo que cumpla una condición","condicion ciudad cliente vendedor estado criterio mes producto","SUMAR.SI,SUMAR.SI.CONJUNTO","Suma según uno o varios criterios."],
+["Cantidad × precio","cantidad precio multiplicar factura","SUMAPRODUCTO","Multiplica y suma en un solo paso."],
+["Solo filas visibles tras filtrar","filtro filtrado visible","SUBTOTALES","Ignora las filas ocultas por el filtro."]]},
+{v:"convertir pasar transformar",q:"¿Qué quieres convertir?",i:[
+["Texto a número","numero texto comillas suma","VALOR","Vuelve número un texto que no suma."],
+["Número o fecha a texto con formato","formato fecha moneda texto mes","TEXTO","Muestra el valor con el formato que elijas."],
+["Mayúsculas / minúsculas","mayuscula minuscula","MAYUSC,MINUSC,NOMPROPIO","Cambia la capitalización del texto."]]},
+{v:"restar resta menos descontar",q:"Restar",i:[["Restar números","numero valor celda total","DIAS","Usa el operador −  →  =A1-B1. Entre fechas: =DIAS(B1;A1)."]]},
+{v:"porcentaje porcentual descuento iva",q:"Porcentaje",i:[["Calcular un porcentaje","","SUMA,REDONDEAR","Parte de un total: =A1/SUMA(A:A) y formato %. Descuento: =A1*(1-B1). Aumento: =A1*(1+B1)."]]}
 ];
+["cuantos","cuantas","dos","tres","valor","valores","persona","personas"].forEach(w=>STOP.add(w));
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const SUF=["ciones","cion","mente","iendo","ando","ados","adas","idos","idas","ado","ada","ido","ida","ion","ar","er","ir","as","es","os","a","o","s"];
+const ST=t=>{for(const e of SUF)if(t.length>=e.length+3&&t.endsWith(e))return t.slice(0,-e.length);return t};
+const TK=s=>norm(s).split(/[^a-z0-9]+/).filter(t=>t.length>2&&!STOP.has(t)).map(ST);
+function ed1(a,b){if(Math.abs(a.length-b.length)>1)return 0;let i=0;while(i<a.length&&a[i]===b[i])i++;if(a.length===b.length)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));return a.length>b.length?a.slice(i+1)===b.slice(i):b.slice(i+1)===a.slice(i)}
+const DF={};
+D.forEach(x=>{x.nn=norm(x.n);x.I={nt:new Set(x.nn.split(/[^a-z0-9]+/).filter(Boolean).map(ST)),ks:(KW[x.n]||"").split(",").map(p=>new Set(TK(p))).filter(s=>s.size),ds:new Set(TK(x.d+" "+x.k))};x.I.k1=new Set(x.I.ks.filter(s=>s.size===1).flatMap(s=>[...s]));x.I.k2=new Set(x.I.ks.filter(s=>s.size>1).flatMap(s=>[...s]));new Set([...x.I.nt,...x.I.k1,...x.I.k2,...x.I.ds]).forEach(t=>DF[t]=(DF[t]||0)+1)});
+const VOC=Object.keys(DF),idf=t=>Math.log(1+D.length/(DF[t]||.5));
+function rank(q){{const r2=q.replace(/\b(encontrar|cambiar|hallar|elegir)\b/gi,"").trim();if(TK(r2).length)q=r2}const n=norm(q).trim(),W=n.split(/[^a-z0-9.]+/).filter(w=>w&&!STOP.has(w)),tk=[...new Set(TK(q))];
+if(!n)return[];
+const ex=tk.map(t=>{if(DF[t])return[[t,1]];const o=[];VOC.forEach(v=>{if(t.length>=4&&v.startsWith(t))o.push([v,.8]);else if(t.length>=5&&v.length>=5&&ed1(t,v))o.push([v,.7])});return o}),qs=new Set(ex.flatMap(g=>g.map(p=>p[0])));
+const R=D.map(x=>{const I=x.I;let s=0,hit=0;
+ex.forEach(g=>{let b=0;g.forEach(([v,w])=>{const p=I.nt.has(v)?10:I.k1.has(v)?6:I.k2.has(v)?3:I.ds.has(v)?1.5:0;b=Math.max(b,p*w*idf(v))});if(b){s+=b;hit++}});
+I.ks.forEach(p=>{if(p.size>1&&[...p].every(t=>qs.has(t)))s+=9});
+if(tk.length&&hit)s*=.55+.45*hit/tk.length;
+if(n===x.nn)s+=60;else if(x.nn.length>=3&&tk.length<=2&&W.includes(x.nn)&&!STOP.has(x.nn))s+=25;else if(W.some(w=>w.length>=5&&x.nn.startsWith(w)))s+=12;
+return{x,s}}).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
+const top=R.length?R[0].s:0;return R.filter(o=>o.s>=Math.max(1,top*.3)).slice(0,24)}
+function card(x,i,b){const dn=S.d.includes(x.n);return `<div class="c${dn?" ok":""}${b?" best":""}" data-n="${x.n}" style="animation-delay:${Math.min(i,12)*30}ms"><div class="n"><span>${dn?"✅ ":""}${x.n}</span><span class="st" data-a="f">${S.f.includes(x.n)?"❤️":"🤍"}</span></div><code>${esc(F(x.f))}</code><div class="d">${x.d}</div><div class="ft"><small>${LN[lv(x)]}</small><span class="cp" data-a="c">Copiar</span></div></div>`}
+function render(){const q=$("q").value.trim();$("g").classList.toggle("q",!!quiet);$("g").classList.toggle("sk",!!q);quiet=0;const r=q?rank(q).map(o=>o.x):D.filter(match);
+$("m").textContent=q?(r.length?r.length+" fórmulas sugeridas para “"+q+"”":"Sin resultados para “"+q+"”"):r.length+" de "+D.length+" fórmulas";
+$("g").innerHTML=view(q,r);prog()}
+let sel=0;
+function sug(){const q=$("q").value.trim();if(!q){$("sg").className="";return}const L=rank(q).slice(0,5);sel=-1;
+$("sg").innerHTML=L.length?L.map((o,i)=>`<div class="si" data-n="${o.x.n}"><b>${o.x.n}</b><span>${o.x.d}</span></div>`).join(""):'<div class="si"><span>Sin coincidencias, prueba con otras palabras</span></div>';$("sg").className="on"}
+function stp(x){const rf=[...new Set(x.f.match(/\$?[A-Z]{1,2}\$?\d+(?::\$?[A-Z]{1,2}\$?\d+)?/g)||[])],qt=[...new Set(x.f.match(/"[^"]+"/g)||[])];
+const s=["Haz clic en una celda vacía.","Copia la fórmula con el botón <b>Copiar</b> y pégala ahí.",rf.length?`Cambia <b>${rf.slice(0,4).join(", ")}</b> por las celdas de tus datos.`:"",qt.length?`Cambia <b>${esc(qt.slice(0,3).join(", "))}</b> por tu propio texto.`:"","Presiona <b>Enter</b> y compara con el resultado de arriba."].filter(Boolean);
+return `<h3>📝 Qué hacer</h3><ol class="st2">${s.map(t=>`<li>${t}</li>`).join("")}</ol>`}
+const EXQ=["sumar ventas por ciudad","quitar espacios","calcular edad","cuota de un préstamo","traer un precio de otra tabla","contar cuántos pagaron","días hábiles entre fechas","ordenar una lista"],PH=["Quiero sumar solo las ventas de Cali…","Busco quitar espacios de un texto…","Necesito la cuota de un préstamo…","Deseo saber la edad de una persona…","Quiero traer un precio de otra tabla…"];let pi=0;
+function pick(fn){xf=null;fn();$("q").value="";$("sg").className="";chips();render()}
+$("ch").onclick=e=>{e.inDd=1;const o=e.target.closest(".ddo");if(o){ddOpen=false;pick(()=>{cat=o.dataset.c});return}if(e.target.closest(".ddb")){ddOpen=!ddOpen;chips()}};
+document.addEventListener("click",e=>{if(ddOpen&&!e.inDd){ddOpen=false;chips()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ddOpen){ddOpen=false;chips();const b=$("ddb");if(b)b.focus()}});
+$("vw").onclick=e=>{const b=e.target.closest("button");if(b)pick(()=>{vw=b.dataset.v})};
+$("lvb").onclick=e=>{const b=e.target.closest("button");if(b)pick(()=>{lf=lf===+b.dataset.l?0:+b.dataset.l})};
+$("sg").onmousedown=e=>{const s=e.target.closest(".si[data-n]");if(s){e.preventDefault();$("sg").className="";det(D.find(y=>y.n===s.dataset.n))}};
+$("sg").onmousemove=e=>{const s=e.target.closest(".si[data-n]");if(!s||s.classList.contains("sel"))return;$("sg").querySelectorAll(".si").forEach(el=>el.classList.toggle("sel",el===s))};$("sg").onmouseleave=()=>$("sg").querySelectorAll(".si.sel").forEach(el=>el.classList.remove("sel"));$("q").onfocus=sug;$("q").onblur=()=>setTimeout(()=>$("sg").className="",150);
+$("q").onkeydown=e=>{const L=$("sg").querySelectorAll(".si[data-n]");if(!L.length)return;
+if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();sel=(()=>{const c=[...L].findIndex(el=>el.classList.contains("sel"));return e.key==="ArrowDown"?(c+1)%L.length:(c<=0?L.length-1:c-1)})();L.forEach((el,i)=>el.classList.toggle("sel",i===sel))}
+else if(e.key==="Enter"){const el=$("sg").querySelector(".si.sel");if(!el)return;const x=D.find(y=>y.n===el.dataset.n);$("sg").className="";det(x)}else if(e.key==="Escape")$("sg").className=""};
+setInterval(()=>{if(document.activeElement!==$("q")&&!$("q").value)$("q").placeholder=PH[++pi%PH.length]},2800);
 
-const digitOrder = [1,2,3,4,5,6,7,8,9,0];
-const digitsEl = document.getElementById('digits');
-const hintEl = document.getElementById('hint');
-const timelineEl = document.getElementById('timeline');
-const heroEl = document.getElementById('hero');
-const heroDate = document.getElementById('heroDate');
-const heroDays = document.getElementById('heroDays');
-const heroPeriod = document.getElementById('heroPeriod');
-const actionsEl = document.getElementById('actions');
-const copyNote = document.getElementById('copyNote');
+const U={};`SUMA|Totalizar ventas o gastos;Sumar saldos de una cuenta;Cuadrar subtotales|Tienes los pagos de la semana en B2:B8 y quieres el total recaudado.
+PROMEDIO|Promedio de ventas diarias;Gasto medio mensual;Nota promedio|Con 12 meses de gastos de servicios, te dice cuánto gastas en un mes típico.
+MAX|Venta más alta;Factura de mayor valor;Pico de gasto|Con las ventas del mes, te dice cuál fue el mejor día.
+MIN|Factura de menor valor;Precio mínimo;Mes de menor ingreso|Entre tres cotizaciones de un proveedor, muestra la más económica.
+CONTAR|Cuántas facturas hay;Cuántos pagos registrados;Cuántas notas cargadas|Tu columna de valores tiene 200 filas y quieres saber cuántas tienen un monto.
+CONTARA|Contar clientes listados;Contar filas con datos;Revisar registros completos|Quieres saber cuántos clientes hay en tu lista de nombres.
+CONTAR.BLANCO|Detectar datos faltantes;Revisar formularios;Auditar columnas incompletas|Antes de presentar un informe, cuentas cuántas facturas no tienen NIT.
+REDONDEAR|Redondear a miles;Ajustar decimales;Presentar cifras limpias|Un valor de 1.267.450 lo llevas a miles para informarlo.
+ABS|Ver diferencias sin signo;Comparar desviaciones;Medir descuadres|Al conciliar, la diferencia puede ser -15.000 o 15.000: te da solo el tamaño del descuadre.
+PRODUCTO|Multiplicar factores;Calcular crecimientos acumulados;Volúmenes|Multiplicar cantidad, unidades por caja y precio en un solo paso.
+SI|Aprobar o rechazar;Clasificar por montos;Marcar vencidos|Si el saldo es mayor a 0 muestras Pendiente, si no Pagado.
+Y|Exigir varias condiciones;Validar requisitos;Aplicar descuentos|Un cliente recibe descuento solo si compró más de 1 millón y pagó a tiempo.
+O|Aceptar si cumple alguna;Generar alertas;Manejar excepciones|Se revisa una factura si supera 5 millones o no tiene soporte.
+NO|Invertir una condición;Detectar celdas con dato;Excluir casos|Marcar las filas cuyo campo NIT no está vacío.
+SI.ERROR|Ocultar errores;Evitar #¡DIV/0!;Entregar informes limpios|Al calcular margen = utilidad ÷ ventas, si las ventas son 0 muestras Sin ventas.
+SI.ND|Controlar búsquedas fallidas;Mostrar mensajes claros;Detectar faltantes|Al buscar un cliente que no existe en tu base, muestras No registrado.
+SI anidado|Rangos de comisión;Calificaciones por escala;Tarifas por tramos|Comisión de 5% si vende más de 10 millones, 3% si más de 5 y 1% en otro caso.
+SI.CONJUNTO|Tramos sin anidar;Escalas fáciles de leer;Varias reglas|Lo mismo que un SI anidado, pero más claro cuando hay 4 o más tramos.
+CAMBIAR|Cambiar códigos por nombres;Meses por texto;Tipos de cuenta|Convertir los códigos 1, 2 y 3 en Factura, Nota crédito y Recibo.
+XO|Detectar contradicciones;Revisar aprobaciones;Casos únicos|Detectar facturas que tienen solo una de las dos firmas de aprobación.
+SUMAR.SI|Total por cliente;Gasto por categoría;Ventas por ciudad|Tienes ventas de todas las ciudades y quieres solo el total de Cali.
+SUMAR.SI.CONJUNTO|Total con varios criterios;Ventas por ciudad y año;Gasto por centro y mes|Las ventas de Cali durante 2026 solamente.
+CONTAR.SI|Contar facturas pagadas;Clientes de una ciudad;Detectar duplicados|Cuántas facturas están en estado Pagado en tu control de cartera.
+CONTAR.SI.CONJUNTO|Conteo con varias reglas;Facturas vencidas de un cliente;Seguimiento|Cuántas facturas de Cali superan 1 millón.
+PROMEDIO.SI|Promedio por grupo;Ticket promedio por ciudad;Nota por materia|El promedio de venta solo de la ciudad de Cali.
+PROMEDIO.SI.CONJUNTO|Promedio con varios filtros;Por zona y año;Por producto y mes|El promedio de ventas de Cali en 2026.
+MAX.SI.CONJUNTO|Mejor venta por grupo;Pico por cliente;Récords por zona|La venta más alta registrada en Cali, sin mirar las otras ciudades.
+MIN.SI.CONJUNTO|Menor valor por grupo;Cotización más baja por producto;Mínimos por zona|La cotización más barata de un producto entre varios proveedores.
+SUMAPRODUCTO|Total cantidad por precio;Ponderaciones;Cálculos cruzados|Cantidades en una columna y precios en otra: el total de la factura en una sola fórmula.
+SUBTOTALES|Sumar solo lo filtrado;Totales dinámicos;Informes con filtros|Filtras los gastos de un mes y el total muestra solo lo visible.
+BUSCARV|Traer precio por código;Datos de un cliente por NIT;Cruzar tablas|Escribes el código de un producto y Excel trae su precio desde tu lista.
+BUSCARH|Buscar en encabezados;Leer tablas horizontales;Datos por mes|Tienes los meses en columnas y quieres traer el dato de un mes específico.
+BUSCARX|Búsqueda moderna;Buscar hacia la izquierda;Mostrar mensaje si no existe|Igual que BUSCARV, pero sin contar columnas y con aviso si no encuentra.
+COINCIDIR|Ubicar una posición;Validar que un dato existe;Combinar con INDICE|Saber en qué fila de tu catálogo está un producto.
+INDICE|Traer un dato por posición;Elegir celdas de una lista;Listas dinámicas|Dada la fila 5 de tu lista, traer el nombre que está ahí.
+INDICE + COINCIDIR|Búsqueda flexible;Buscar a la izquierda;Tablas grandes|Buscar el precio por nombre aunque la columna de precio esté a la izquierda.
+ELEGIR|Elegir según un número;Armar menús de opciones;Asignar tipos|Según el número del mes, mostrar el nombre del trimestre.
+DESREF|Rangos móviles;Informes dinámicos;Saltar entre celdas|Traer el dato que está 2 filas abajo y 1 columna a la derecha de una celda.
+INDIRECTO|Referencias desde texto;Cambiar de hoja;Consolidar|Escribes el nombre de una hoja y traes el total de esa hoja.
+FILA|Numerar filas;Ubicar registros;Fórmulas auxiliares|Numerar tus facturas automáticamente sin escribir uno por uno.
+COLUMNA|Numerar columnas;Ubicar datos;Apoyar otras fórmulas|Identificar el número de columna al armar una BUSCARV.
+TRANSPONER|Girar tablas;Cambiar orientación;Ajustar reportes|Pasar una lista vertical de meses a una fila horizontal.
+CONCATENAR|Armar nombres completos;Crear códigos compuestos;Escribir mensajes|Unir nombre y apellido, o armar un código como CLI-001.
+UNIRCADENAS|Unir listas;Armar correos separados por coma;Hacer resúmenes|Armar una lista de correos separados por coma para enviar un mensaje.
+IZQUIERDA|Prefijos de código;Tipo de documento;Primeras letras|Del código FV-2026-001 tomar FV para saber que es factura de venta.
+DERECHA|Consecutivos;Años;Sufijos|Tomar los últimos 4 dígitos de un código.
+EXTRAE|Partes de un código;Dígitos intermedios;Campos fijos|Del NIT sacar los dígitos centrales sin el dígito de verificación.
+LARGO|Validar longitud;Detectar errores;Controlar códigos|Revisar que todas las cédulas tengan 10 dígitos.
+ESPACIOS|Limpiar datos;Arreglar búsquedas;Depurar importaciones|Datos exportados del sistema con espacios de más que dañan tu BUSCARV.
+MAYUSC|Estandarizar nombres;Códigos;Encabezados|Unificar los nombres de proveedores en mayúsculas.
+MINUSC|Correos;Estandarizar texto;Comparar datos|Pasar correos a minúsculas antes de buscar duplicados.
+NOMPROPIO|Nombres de personas;Ciudades;Informes|Convertir juan pérez en Juan Pérez en tu lista de clientes.
+SUSTITUIR|Quitar guiones;Cambiar un símbolo;Limpiar texto|Quitar puntos y guiones de un NIT para poder compararlo.
+REEMPLAZAR|Ocultar datos;Corregir por posición;Dar formato|Ocultar los primeros dígitos de una cédula en un reporte.
+ENCONTRAR|Ubicar un símbolo;Separar correos;Validar datos|Hallar dónde está la @ para separar usuario y dominio.
+HALLAR|Buscar sin importar mayúsculas;Detectar palabras;Validar descripciones|Saber si una descripción contiene la palabra arriendo, sin importar cómo se escribió.
+TEXTO|Poner fechas en frases;Dar formato a montos;Armar informes|Armar la frase Vence el 18/11/2026 combinando texto y fecha.
+VALOR|Convertir texto en número;Depurar importaciones;Corregir sumas|Valores que llegaron como texto y no suman: VALOR los convierte.
+HOY|Controlar vencimientos;Calcular días de mora;Informes del día|Calcular cuántos días lleva vencida una factura.
+AHORA|Registrar la hora;Hacer controles;Marcar tiempos|Mostrar fecha y hora en la cabecera del reporte.
+AÑO|Agrupar por año;Informes anuales;Filtros|Sacar el año de cada factura para totalizar por año.
+MES|Agrupar por mes;Informes mensuales;Ver estacionalidad|Sacar el mes de cada venta para armar el resumen mensual.
+DIA|Día de corte;Pagos quincenales;Informes|Saber en qué día del mes se hizo cada pago.
+FECHA|Armar fechas;Corregir fechas;Calcular vencimientos|Unir año, mes y día guardados en columnas separadas.
+DIAS|Días de mora;Plazos;Antigüedad|Días entre la fecha de la factura y la fecha de pago.
+SIFECHA|Calcular edades;Antigüedad laboral;Años de un contrato|Calcular los años de servicio de un empleado desde su ingreso.
+DIAS.LAB|Plazos hábiles;Fechas de entrega;Nómina|Días hábiles que tiene un proveedor para entregar un pedido.
+FIN.MES|Cierres contables;Vencimientos;Informes mensuales|Obtener la fecha de cierre del mes de cada factura.
+DIASEM|Saber el día de la semana;Agendar pagos;Turnos|Identificar si un pago cayó en fin de semana.
+NUM.DE.SEMANA|Informes semanales;Planeación;Seguimiento|Agrupar las ventas por semana del año.
+PAGO|Cuota de un crédito;Leasing;Planear compras|Cuánto pagarías al mes por un crédito de 5 millones a 12 meses.
+PAGOINT|Intereses de una cuota;Causación;Tablas de amortización|Saber cuánto de la cuota 1 son intereses para contabilizarlos.
+PAGOPRIN|Abono a capital;Amortización;Saldo de la deuda|Saber cuánto de la cuota reduce realmente tu deuda.
+VA|Valor presente;Cuánto puedes pedir prestado;Comparar ofertas|Con una cuota de 472.798 durante 12 meses, cuánto crédito puedes pedir.
+VF|Metas de ahorro;Proyecciones;Inversiones|Cuánto tendrás si ahorras 100.000 al mes durante un año.
+TASA|Tasa de un crédito;Comparar financiaciones;Costo real|Descubrir qué tasa te cobran conociendo cuota y plazo.
+NPER|Plazo de un crédito;Meses para ahorrar;Metas|Cuántos meses tardarás en pagar con cierta cuota.
+VNA|Evaluar proyectos;Comparar inversiones;Analizar flujos de caja|Saber si conviene invertir 1.000 para recibir 600 y 600.
+TIR|Medir rentabilidad;Comparar proyectos;Analizar inversiones|Calcular el rendimiento anual de un proyecto a partir de sus flujos.
+SLN|Depreciar equipos;Depreciar vehículos;Cierre contable|Depreciar un computador por partes iguales durante su vida útil.
+SYD|Depreciación acelerada;Maquinaria;Cierre contable|Depreciar más al inicio y menos al final de la vida útil.
+DDB|Depreciación de saldo doble;Tecnología;Activos que pierden valor rápido|Depreciar una máquina que pierde más valor en los primeros años.
+MEDIANA|Valor típico;Analizar salarios;Evitar valores extremos|El salario típico de un grupo cuando hay uno muy alto que distorsiona el promedio.
+MODA.UNO|Valor más frecuente;Producto más vendido;Talla más pedida|Saber qué precio se repite más en tus ventas.
+DESVEST.M|Medir variabilidad;Evaluar riesgo;Control de calidad|Ver qué tan irregulares son tus ventas mes a mes.
+K.ESIMO.MAYOR|Top 3 de ventas;Rankings;Mayores clientes|Las 3 mayores ventas del mes.
+JERARQUIA.EQV|Hacer rankings;Ver la posición en una lista;Concursos|Saber en qué puesto quedó cada vendedor.
+RESIDUO|Saber si es par o impar;Ciclos;Repartos|Saber si una fila es par para sombrear un reporte.
+ENTERO|Quitar decimales;Edades;Unidades completas|Cuántas cajas completas salen de 8,9 cajas.
+POTENCIA|Interés compuesto;Crecimiento;Cálculos|Calcular cuánto crece un valor después de 3 periodos.
+RAIZ|Cálculos estadísticos;Geometría;Desviaciones|Calcular el lado de un cuadrado a partir de su área.
+ALEATORIO.ENTRE|Sorteos;Muestreos de auditoría;Datos de prueba|Elegir un número al azar para un sorteo o una muestra.
+FILTRAR|Ver solo lo que cumple;Informes por cliente;Listas dinámicas|De toda tu base, mostrar solo los registros de Cali.
+ORDENAR|Ordenar listas;Armar rankings;Hacer informes|Ordenar las ventas de mayor a menor sin hacerlo a mano.
+ORDENARPOR|Ordenar por otra columna;Armar rankings;Hacer informes|Ordenar los nombres según sus ventas.
+UNICOS|Quitar repetidos;Listas de clientes;Catálogos|Sacar la lista de ciudades sin que se repitan.
+SECUENCIA|Numerar;Armar calendarios;Hacer listas automáticas|Generar números de factura consecutivos.
+APILARV|Unir tablas;Consolidar información;Armar reportes|Pegar la lista de enero y la de febrero, una debajo de otra.
+LET|Fórmulas largas;Reutilizar cálculos;Leer mejor|Calcular el IVA una sola vez y usarlo varias veces en la misma fórmula.
+TEXTODIVIDIR|Separar nombres;Dividir direcciones;Ordenar datos importados|Separar Ana Pérez Gómez en nombre y apellidos.`.split("\n").forEach(l=>{const p=l.split("|");U[p[0]]={u:p[1].split(";"),e:p[2]}});
+const QB=`Sumar solo las ventas de una ciudad|SUMAR.SI|SUMA|CONTAR.SI
+Traer el precio de un producto desde otra tabla|BUSCARV|REDONDEAR|DIAS
+Evitar que aparezca el error #¡DIV/0! en un cálculo|SI.ERROR|ABS|VALOR
+Contar cuántas facturas dicen Pagado|CONTAR.SI|SUMAR.SI|PROMEDIO
+Quitar espacios sobrantes de un texto|ESPACIOS|SUSTITUIR|LARGO
+Calcular la cuota mensual de un crédito|PAGO|VA|TIR
+Mostrar solo las filas que cumplen una condición|FILTRAR|ORDENAR|SECUENCIA
+Saber los días hábiles entre dos fechas|DIAS.LAB|DIAS|HOY
+Calcular la edad de una persona|SIFECHA|AÑO|FECHA
+Unir nombre y apellido en una sola celda|CONCATENAR|IZQUIERDA|EXTRAE
+Obtener el promedio de las ventas de una zona|PROMEDIO.SI|PROMEDIO|MEDIANA
+Convertir un texto en mayúsculas|MAYUSC|NOMPROPIO|MINUSC
+Sacar el último día del mes|FIN.MES|DIA|FECHA
+Listar valores sin repetir|UNICOS|FILTRAR|ORDENAR
+Ordenar una lista de menor a mayor automáticamente|ORDENAR|FILTRAR|UNICOS
+Saber en qué posición está un valor dentro de una lista|COINCIDIR|INDICE|ELEGIR
+Mostrar “Aprobó” o “Reprobó” según la nota|SI|Y|CAMBIAR
+Calcular la depreciación en línea recta de un activo|SLN|DDB|PAGO
+Saber la tasa de retorno de un proyecto|TIR|PAGO|NPER
+Multiplicar cantidades por precios y sumar todo|SUMAPRODUCTO|PRODUCTO|SUMA
+Quitar los guiones de un número de teléfono|SUSTITUIR|REEMPLAZAR|ESPACIOS
+Contar cuántas celdas están vacías|CONTAR.BLANCO|CONTARA|CONTAR
+Separar un texto en columnas por espacios|TEXTODIVIDIR|EXTRAE|ESPACIOS
+Saber cuál es el valor que más se repite|MODA.UNO|MEDIANA|PROMEDIO
+Mostrar la fecha de hoy y que se actualice sola|HOY|FECHA|AHORA
+Traer el tercer valor más alto de una lista|K.ESIMO.MAYOR|MAX|MEDIANA
+Sumar solo lo que se ve después de filtrar|SUBTOTALES|SUMA|SUMAR.SI
+Calcular cuántos meses tardo en pagar un préstamo|NPER|PAGO|TASA
+Extraer los 3 primeros caracteres de un código|IZQUIERDA|DERECHA|EXTRAE
+Dar formato de fecha a un número dentro de una frase|TEXTO|VALOR|FECHA
+Saber si un número es par o impar|RESIDUO|ENTERO|ABS
+Hacer un sorteo con un número al azar|ALEATORIO.ENTRE|SECUENCIA|RESIDUO`.split("\n").map(l=>{const p=l.split("|");return[p[0],p[1],[p[2],p[3]]]});
+const LG=`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="22" fill="none" stroke="currentColor" stroke-width="8"/><rect x="30" y="34" width="60" height="9" rx="4.5" fill="currentColor"/><rect x="30" y="56" width="60" height="9" rx="4.5" fill="currentColor"/><rect x="30" y="78" width="34" height="9" rx="4.5" fill="#3b82f6"/></svg>`;
+D.forEach(x=>x.k=x.k.replace(/^\S+\s/,""));cats=cats.map(c=>c.replace(/^\S+\s/,""));
+const lvl=x=>`<i class="dot l${lv(x)}"></i>${LN[lv(x)]}`;
+function match(x){return(cat==="Todas"||x.k===cat)&&(vw==="Todas"||(vw==="Empieza aquí"&&EMP.includes(x.n))||(vw==="Favoritas"&&S.f.includes(x.n))||(vw==="Aprendidas"&&S.d.includes(x.n)))&&(!lf||lv(x)===lf)&&(!xf||xf.includes(x.n))}
+const VW=["Todas","Empieza aquí","Favoritas","Aprendidas"],ALL="Todas las categorías"; let ddOpen=false;
+function chips(){$("ch").innerHTML=(()=>{const all=[ALL,...cats],cur=cat==="Todas"?ALL:cat,n=c=>c===ALL?D.length:D.filter(x=>x.k===c).length,e=t=>t.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");return `<div class="dd${ddOpen?" open":""}"><button type="button" class="ddb" id="ddb" aria-haspopup="listbox" aria-expanded="${ddOpen}"><svg class="ddi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="ddt">${e(cur)}</span><svg class="ddc" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddl" role="listbox" aria-label="Categorías">${all.map(c=>`<button type="button" role="option" class="ddo${c===cur?" on":""}" aria-selected="${c===cur}" data-c="${e(c===ALL?"Todas":c)}"><span>${e(c)}</span></button>`).join("")}</div></div>`})();
+$("vw").innerHTML=VW.map(v=>`<button class="${v===vw?"on":""}" data-v="${v}">${v}</button>`).join("");
+$("lvb").innerHTML="<div class=\"lvg\">"+[1,2,3].map(i=>`<button class="${lf===i?"on":""}" data-l="${i}" title="${LN[i]}" aria-label="${LN[i]}" aria-pressed="${lf===i}"><i class="dot l${i}"></i></button>`).join("")+"</div>"}
+let FC=null,AL="";
+function fam(q){const tk=[...new Set(TK(q))];for(const F of FAM){if(!F._v){F._v=new Set(TK(F.v));F.i.forEach(I=>I.c=new Set(TK(I[1])))}
+if(!tk.some(t=>F._v.has(t)))continue;const sc=F.i.map(I=>tk.filter(t=>I.c.has(t)).length),mx=Math.max(...sc);return{F,I:F.i.length===1?F.i:mx&&AL!==q?F.i.filter((_,k)=>sc[k]===mx):[]}}return null}
+function emp(q){if(!q){const B=t=>'<br><button class="rs0" data-rs="2">'+t+'</button>',A=(vw==="Aprendidas"?S.d:vw==="Favoritas"?S.f:null);return '<div class="e">'+(vw==="Aprendidas"?(S.d.length?"Ninguna de tus fórmulas aprendidas está en esta categoría o nivel."+B("Ver todas mis aprendidas"):"Aún no tienes aprendidas."):vw==="Favoritas"?(S.f.length?"Ninguna de tus favoritas está en esta categoría o nivel."+B("Ver todas mis favoritas"):"Aún no tienes favoritas."):"Aquí no hay nada por ahora. Prueba con otra categoría u otro nivel, o vuelve a ver todas las fórmulas.<br><button class=\"rs0\" data-rs=\"1\">Ver todas las fórmulas</button>")+"</div>"};const m="mailto:grupocoranimo@gmail.com?subject="+encodeURIComponent("Fórmula de Excel que necesito")+"&body="+encodeURIComponent("Quiero hacer esto en Excel: "+q);return '<div class="e">No encontré fórmulas para “'+esc(q)+'” 🤔<br>Prueba describiendo la acción: sumar, buscar, unir, comparar, quitar, contar, separar, fechas, préstamo…<br><br><a class="cf-btn solid" style="background:var(--ac);color:#fff" href="'+m+'">Cuéntanos qué necesitas</a></div>'}
+function view(q,r){const f=q?fam(q):null,all=(l,t)=>l.map((x,i)=>card(x,i,t&&i===0)).join("");
+if(!f)return r.length?all(r,q):emp(q);
+const nm=n=>D.find(y=>y.n===n),L=I=>I[2].split(",").filter(Boolean).map(nm).filter(Boolean),I0=FC&&FC.q===q?FC.I:null,bk='<button class="bk" data-fi="-1">← Ver otras opciones</button>';
+if(I0)return '<div class="iq"><b>'+I0[0]+'</b><p>'+I0[3]+'</p>'+bk+'</div>'+all(L(I0),1);
+let h,top=[];
+if(f.I.length){h='<div class="iq"><b>Esto es lo que necesitas</b>'+f.I.map(I=>'<p><b style="display:inline">'+I[0]+'.</b> '+I[3]+'</p>').join("")+(f.F.i.length>f.I.length?'<button class="bk" data-fi="-2">Ver todas las opciones de esta búsqueda</button>':"")+'</div>';f.I.forEach(I=>L(I).forEach(x=>top.includes(x)||top.push(x)))}
+else h='<div class="iq"><b>'+f.F.q+'</b><div class="ob">'+f.F.i.map((I,k)=>'<button data-fi="'+k+'">'+I[0]+'<small>'+I[3]+'</small></button>').join("")+'</div></div>';
+return h+all(top,1)+all(r.filter(x=>!top.includes(x)),0)}
+document.addEventListener("click",e=>{{const r=e.target.closest("[data-rs]");if(r){pick(()=>{if(r.dataset.rs!=="2")vw="Todas";cat="Todas";lf=0});return}}const b=e.target.closest("[data-fi]");if(!b)return;const q=$("q").value.trim(),f=fam(q);if(!f)return;const k=+b.dataset.fi;FC=k>=0?{q,I:f.F.i[k]}:null;AL=k===-2?q:"";render()});
 
-digitOrder.forEach(d=>{
-  const btn = document.createElement('button');
-  btn.className = 'digit-btn';
-  btn.textContent = d;
-  btn.addEventListener('click', ()=>selectDigit(d, btn));
-  digitsEl.appendChild(btn);
-});
+function vc(){document.querySelectorAll("#vw em").forEach(e=>{e.textContent=(e.dataset.k==="f"?S.f:S.d).length})}
+const LR='<span class="lr" title="Aprendida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><b>Aprendida</b></span>';
+function card(x,i,b){const fv=S.f.includes(x.n);return `<div class="c${S.d.includes(x.n)?" ok":""}${b?" best":""}" data-n="${x.n}" style="animation-delay:${Math.min(i,10)*25}ms"><div class="n"><span>${x.n}</span><span class="ic">${S.d.includes(x.n)?LR:""}<span class="st${fv?" on":""}" data-a="f" role="button" aria-label="Favorita" title="Favorita"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="pointer-events:none"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span></span></div><code>${esc(F(x.f))}</code><div class="d">${x.d}</div><div class="ft"><small>${lvl(x)}</small><span class="cp" data-a="c" role="button">Copiar</span></div></div>`}
+let dirty=0;
+function tgl(a,t){const f=a==="f",L=f?S.f:S.d;const on=L.includes(cur.n);t.textContent=f?(on?"Quitar de favoritas":"Agregar a favoritas"):(on?"Marcar como pendiente":"Marcar como aprendida");
+const c=document.querySelector('#g .c[data-n="'+cur.n.replace(/"/g,'\\"')+'"]');if(c){if(f){const st=c.querySelector(".st");if(st)st.classList.toggle("on",on)}else{c.classList.toggle("ok",on);const ic=c.querySelector(".ic"),lr=c.querySelector(".lr");if(ic){if(on&&!lr)ic.insertAdjacentHTML("afterbegin",LR);if(!on&&lr)lr.remove()}}}
+dirty=1;prog()}
+new MutationObserver(()=>{if(!$("md").classList.contains("on")&&dirty){dirty=0;quiet=1;render()}}).observe($("md"),{attributes:true,attributeFilter:["class"]});
 
-let selected = null;
-
-function selectDigit(d, btn){
-  selected = d;
-  [...digitsEl.children].forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  hintEl.classList.add('hidden');
-  render(d);
-}
-
-function fmtDate(day, monthNum, year){
-  const d = new Date(year, monthNum-1, day);
-  return d;
-}
-
-function render(d){
-  const today = new Date();
-  today.setHours(0,0,0,0);
-
-  const rows = months.map(m=>{
-    const day = m.dates[d];
-    const dateObj = fmtDate(day, m.monthNum, m.year);
-    return {...m, day, dateObj};
-  });
-
-  // find next upcoming deadline
-  const upcoming = rows.filter(r=>r.dateObj >= today).sort((a,b)=>a.dateObj-b.dateObj);
-  const next = upcoming[0];
-
-  if(next){
-    heroEl.classList.add('show');
-    const monthNames = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-    heroDate.textContent = `${next.day} de ${next.deadlineMonth} ${next.year}`;
-    const diffDays = Math.round((next.dateObj - today)/(1000*60*60*24));
-    heroDays.textContent = diffDays === 0 ? "¡Es hoy!" : diffDays === 1 ? "Falta 1 día" : `Faltan ${diffDays} días`;
-    heroPeriod.textContent = `Declaración y pago de retención — periodo de ${next.period.toLowerCase()}`;
-  } else {
-    heroEl.classList.remove('show');
-  }
-
-  timelineEl.innerHTML = '';
-  rows.forEach((r, i)=>{
-    const row = document.createElement('div');
-    row.className = 'row';
-    if(next && r.period === next.period && r.year === next.year) row.classList.add('next');
-    else if(r.dateObj < today) row.classList.add('past');
-
-    const statusText = (next && r.period === next.period && r.year === next.year) ? 'Próxima'
-      : (r.dateObj < today ? 'Vencida' : 'Pendiente');
-
-    row.innerHTML = `
-      <div class="date-block">
-        <div class="day">${r.day}</div>
-        <div class="month">${r.deadlineMonth.slice(0,3)} ${String(r.year).slice(2)}</div>
-      </div>
-      <div class="info">
-        <div class="period-name">Declaración de ${r.period}</div>
-        <div class="period-sub">Vence en ${r.deadlineMonth} de ${r.year}</div>
-      </div>
-      <div class="pill">${statusText}</div>
-    `;
-    timelineEl.appendChild(row);
-    setTimeout(()=>row.classList.add('in'), 60 * i);
-  });
-
-  actionsEl.classList.add('show');
-}
-
-document.getElementById('copyBtn').addEventListener('click', ()=>{
-  if(selected === null) return;
-  const rows = months.map(m=>{
-    const day = m.dates[selected];
-    return `Declaración de ${m.period}: vence el ${day} de ${m.deadlineMonth} de ${m.year}`;
-  });
-  const text = `Mis fechas de retención en la fuente 2026 (NIT terminado en ${selected}):\n\n` + rows.join('\n') + `\n\nCalculado con la calculadora de Coránimo Advisory`;
-  navigator.clipboard.writeText(text).then(()=>{
-    copyNote.textContent = "Fechas copiadas. Puedes pegarlas donde quieras guardarlas.";
-    setTimeout(()=>copyNote.textContent = "", 3000);
-  }).catch(()=>{
-    copyNote.textContent = "No se pudo copiar automáticamente. Selecciona el texto manualmente.";
-  });
-});
-
-document.getElementById('resetBtn').addEventListener('click', ()=>{
-  selected = null;
-  [...digitsEl.children].forEach(b=>b.classList.remove('active'));
-  hintEl.classList.remove('hidden');
-  heroEl.classList.remove('show');
-  timelineEl.innerHTML = '';
-  actionsEl.classList.remove('show');
-  copyNote.textContent = '';
-});
+function render(){const q=$("q").value.trim();$("g").classList.toggle("q",!!quiet);$("g").classList.toggle("sk",!!q);quiet=0;const r=q?rank(q).map(o=>o.x):D.filter(match);
+$("m").textContent=q?(r.length?r.length+" fórmulas sugeridas para “"+q+"”":"Sin resultados para “"+q+"”"):r.length+" de "+D.length+" fórmulas";
+$("g").innerHTML=view(q,r);if(xf&&!q)$("m").innerHTML="Repasando "+r.length+(r.length===1?" fórmula que fallaste":" fórmulas que fallaste")+' · <button class="lk" data-rs="2">Ver todas</button>';prog()}
+function det(x){cur=x;const w=X2[x.n]||{g:"",f:x.f,r:"",e:""},u=U[x.n],t=(EX[x.n]||[])[2]||CT[cats.indexOf(x.k)],a=ar(w.f),rf=[...new Set(w.f.match(/\$?[A-Z]{1,2}\$?\d+(?::\$?[A-Z]{1,2}\$?\d+)?/g)||[])],qt=[...new Set(w.f.match(/"[^"]+"/g)||[])];let g="",k=0;
+if(w.g){const R=(G[w.g]||w.g).split("/").map(r=>r.split(",")),n=Math.max(...R.map(r=>r.length));g=`<div class="xlw"><table class="xl"><tr><th></th>${[...Array(n)].map((_,i)=>`<th>${"ABCDEF"[i]}</th>`).join("")}</tr>${R.map((r,i)=>`<tr><th>${i+1}</th>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`}
+const h=s=>`<h3>${++k}. ${s}</h3>`,st=["Haz clic en una celda vacía.","Copia la fórmula con el botón Copiar y pégala ahí.",rf.length?`Cambia <b>${rf.slice(0,4).join(", ")}</b> por las celdas de tus datos.`:"",qt.length?`Cambia <b>${esc(qt.slice(0,3).join(", "))}</b> por tu propio texto.`:"","Presiona <b>Enter</b> y compara con el resultado de arriba."].filter(Boolean);
+$("md").innerHTML=`<div class="bx"><span class="x" data-a="x" role="button" aria-label="Cerrar">✕</span><small>${lvl(x)} · ${x.k}</small><h2>${x.n}</h2><p class="d">${x.d}</p>${u?`<h3>Para qué sirve</h3><ul class="uses">${u.u.map(s=>`<li>${s}</li>`).join("")}</ul><p class="ex2"><b>Por ejemplo:</b> ${u.e}</p>`:""}${g?h("Tus datos en Excel")+g:""}${h("Escribes en una celda")}<code>${esc(F(w.f))}</code>${h("Excel te responde")}<p class="rs">${w.r}</p><p class="d"><b>Qué pasó:</b> ${w.e}</p>${a.length>1?`<h3>Qué significa cada parte</h3><div class="ags">${a.map((y,i)=>`<span><b>${i+1}</b> ${esc(y)}</span>`).join("")}</div>`:""}<h3>Qué hacer</h3><ol class="st2">${st.map(s=>`<li>${s}</li>`).join("")}</ol><p class="tip"><b>Consejo:</b> ${t}</p><div class="ac"><button data-a="c">Copiar</button><button data-a="f">${S.f.includes(x.n)?"Quitar de favoritas":"Agregar a favoritas"}</button><button data-a="d">${S.d.includes(x.n)?"Marcar como pendiente":"Marcar como aprendida"}</button></div></div>`;$("md").className="on"}
+function quiz(){cur=null;const a=[...QB];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}Q.length=0;Q.push(...a.slice(0,10));qi=0;qs=0;qm=[];qn()}
+function qn(){const M=$("md");if(qi>=Q.length){const k=qs>=8?"hi":qs>=5?"mid":"lo",msg=qs===10?"¡Perfecto! Dominas lo esencial de Excel.":qs>=8?"¡Excelente! Vas muy bien, solo te falta pulir un par de detalles.":qs>=5?"¡Vas por buen camino! Ya tienes la base, repasa lo que fallaste y vuelve a intentarlo.":"¡Buen comienzo! Todos empezamos así. Practica la ruta Empieza aquí y vuelve a probar.",bt=k==="hi"?["qa","Ver fórmulas avanzadas"]:k==="mid"?["qm","Repasar las que fallé"]:["qe","Ir a Empieza aquí"],fl=qm.length?`<h3>Fórmulas para repasar</h3><div class="fl">${qm.map(n=>`<button data-f="${esc(n)}"><b>${esc(n)}</b><span>Ver ejemplo</span></button>`).join("")}</div>`:"";M.innerHTML=`<div class="bx"><span class="x" data-a="x" role="button" aria-label="Cerrar">✕</span><h2>${qs} de ${Q.length} correctas</h2><p class="d">${msg}</p>${fl}<div class="ac" style="margin-top:1.1rem"><button data-a="${bt[0]}">${bt[1]}</button><button data-a="r">Intentar de nuevo</button></div></div>`;rh=M.innerHTML;return}
+const q=Q[qi];qo=[q[1],...q[2]].sort(()=>Math.random()-.5);M.innerHTML=`<div class="bx"><span class="x" data-a="x" role="button" aria-label="Cerrar">✕</span><small>Pregunta ${qi+1} de ${Q.length}</small><h2>¿Qué fórmula usarías para ${q[0].charAt(0).toLowerCase()+q[0].slice(1)}?</h2><div class="qo">${qo.map((o,i)=>`<button data-o="${i}">${o}</button>`).join("")}</div></div>`;M.className="on"}
+const pset=()=>{const M=$("md"),c=[...M.querySelectorAll(".pc:checked")].map(i=>i.value),f=M.querySelector("input[name=pf]:checked").value;return D.filter(x=>c.includes(x.k)&&(f==="all"||(f==="fav"&&S.f.includes(x.n))||(f==="emp"&&EMP.includes(x.n))||(f==="pen"&&!S.d.includes(x.n))))};
+const PFL={all:"Todas las fórmulas de las categorías elegidas",fav:"Solo mis favoritas",emp:"Solo la ruta Empieza aquí (10 esenciales)",pen:"Solo las que aún no he aprendido"},PML={c:"Compacto (fórmula y descripción)",f:"Completo (agrega para qué sirve y el ejemplo con resultado)"};
+function pinfo(){const M=$("md"),L=pset(),m=M.querySelector("input[name=pm]:checked").value,f=M.querySelector("input[name=pf]:checked").value,cs=cats.map(c=>[c,L.filter(x=>x.k===c).length]).filter(a=>a[1]);return{L,m,f,cs,cl:cs.map(a=>a[0]+" ("+a[1]+")").join(", "),fl:PFL[f],ml:PML[m]}}
+function pupd(){const I=pinfo(),n=I.L.length;if(!n){$("pn").textContent="No hay fórmulas con esta selección. Marca al menos una categoría o cambia el filtro.";return}$("pn").textContent=""}
+function pdlg(){cur=null;$("md").innerHTML=`<div class="bx"><span class="x" data-a="x" role="button" aria-label="Cerrar">✕</span><h2>Imprimir</h2><h3>Categorías</h3><div><button class="lk" data-a="pa">Marcar todas</button><button class="lk" data-a="p0">Quitar todas</button></div><div class="pcols">${cats.map(c=>`<label><input type="checkbox" class="pc" value="${c}" checked> ${c}</label>`).join("")}</div><h3>Filtrar por</h3><div class="pf"><label><input type="radio" name="pf" value="all" checked> Todas las categorías elegidas</label><label><input type="radio" name="pf" value="fav"> Solo mis favoritas</label><label><input type="radio" name="pf" value="emp"> Solo la ruta Empieza aquí (10 esenciales)</label><label><input type="radio" name="pf" value="pen"> Solo las que aún no he aprendido</label></div><h3>Qué incluir</h3><div class="pf"><label><input type="radio" name="pm" value="c" checked> Compacto: fórmula y descripción</label><label><input type="radio" name="pm" value="f"> Completo: agrega para qué sirve y el ejemplo con resultado</label></div><p id="pn"></p><div class="ac pac"><button class="pp" data-a="go">Imprimir selección</button><button data-a="x">Cancelar</button></div></div>`;$("md").className="on";pupd()}
+const PCSS='.ph0{display:flex;align-items:flex-start;justify-content:space-between;gap:12pt;border-bottom:2pt solid #1b2130;padding-bottom:8pt;margin-bottom:10pt}.lg{display:flex;align-items:center;gap:9pt;color:#1b2130}.lg svg{width:32pt;height:32pt;flex:none}.lg b{display:block;font:800 19pt/1 Inter,Arial,sans-serif;letter-spacing:-.02em}.lg small{display:block;margin-top:3.5pt;font:700 6.5pt/1 Inter,Arial,sans-serif;letter-spacing:.34em;color:#555}.pzr{text-align:right;font-size:8.5pt;color:#444;line-height:1.55}.ttl{font-size:13pt;font-weight:800;color:#1b2130;margin:0 0 2pt}h2{font-size:12pt;margin:14pt 0 8pt;break-after:avoid;background:#a5cdfd;border-radius:10pt;padding:6pt 14pt;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}h2{display:flex;align-items:center;justify-content:space-between;gap:8pt}h2 i{font-style:normal;flex:none;text-align:right;background:none;color:#1b2130;padding:0;font-size:12pt;font-weight:800;line-height:1.2}h2 span{display:block;flex:1;text-align:left;color:#1b2130;font-weight:800}.dt{width:100%;border-collapse:separate;border-spacing:0;border:.75pt solid #9aa6bb;border-radius:8pt;overflow:hidden}.dt th,.dt td{border-right:.75pt solid #9aa6bb;border-bottom:.75pt solid #9aa6bb;padding:10pt 10pt;text-align:left;vertical-align:top;font-size:9pt;line-height:1.5}.dt th:last-child,.dt td:last-child{border-right:0}.dt tr:last-child td{border-bottom:0}.dt th{text-align:center;vertical-align:middle;font-size:8.5pt;line-height:1.2;font-weight:700;color:#1b2130;background:#e9edf5;padding:10pt 10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dt th:first-child,.dt td:first-child{padding-left:14pt}.dt td{font-weight:400}.dt td b{font-weight:700}.dt .ex{text-align:center}.dt tr{break-inside:avoid}code{display:block;background:none;padding:0;margin:4pt 0 0;color:#000;font:8.5pt ui-monospace,Consolas,monospace;white-space:normal;overflow:visible}.wr{width:100%;border-collapse:collapse}.wr>thead>tr>td,.wr>tfoot>tr>td,.wr>tbody>tr>td{padding:0;border:0}.wr>thead>tr>td.sp,.wr>tfoot>tr>td.sp{height:14mm}.wr>tbody>tr>td.bd{padding:0 14mm}';
+function pgo(){const L=pset(),m=$("md").querySelector("input[name=pm]:checked").value;if(!L.length){pupd();return}
+let h=`<div class="ph0"><div class="lg notranslate" translate="no" role="img" aria-label="Coránimo Advisory">${LG}<div><b>coránimo</b><small>ADVISORY</small></div></div></div><div class="ttl">Guía de fórmulas de Excel</div>`;
+cats.forEach(c=>{const l=L.filter(x=>x.k===c);if(!l.length)return;h+=`<h2><span>${c}</span><i>${l.length}</i></h2><table class="dt"><tr><th>Fórmula</th><th>Qué hace</th>${m==="f"?"<th>Para qué sirve</th><th class='ex'>Resultado</th>":""}</tr>${l.map(x=>{const w=X2[x.n]||{f:x.f,r:""},u=U[x.n];return `<tr><td><b>${x.n}</b><code>${esc(F(w.f))}</code></td><td>${String(x.d).replace(/[.\s]+$/,"")}</td>${m==="f"?`<td>${u?u.u.join(" · "):""}</td><td class="ex">${w.r}</td>`:""}</tr>`}).join("")}</table>`});
+const wrap=x=>'<table class="wr"><thead><tr><td class="sp"></td></tr></thead><tfoot><tr><td class="sp"></td></tr></tfoot><tbody><tr><td class="bd">'+x+'</td></tr></tbody></table>';const doc='<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Guía de fórmulas de Excel</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet"><style>@page{margin:0}body{margin:0;font:10pt/1.35 Inter,Arial,sans-serif;color:#000}'+PCSS+'</style></head><body>'+wrap(h)+'<script>window.onload=function(){var r=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();r.then(function(){setTimeout(function(){window.print()},200)})}<\/script></body></html>';let w=null;try{w=window.open("","_blank")}catch(e){}if(w){w.document.open();w.document.write(doc);w.document.close();$("md").className=""}else{if(!$("pst")){const st=document.createElement("style");st.id="pst";st.textContent="@media print{@page{margin:0}"+PCSS.replace(/([^{}]+)\{/g,(m,x)=>x.split(",").map(y=>"#ps "+y.trim()).join(",")+"{")+"}";document.head.appendChild(st)}$("ps").innerHTML=wrap(h);$("md").className="";setTimeout(()=>{try{window.print()}catch(e){}},200)}}
+$("md").onclick=e=>{const t=e.target,a=t.dataset.a;if(t===$("md")||a==="x"){$("md").className="";return}
+if(t.dataset.o!==undefined){const i=+t.dataset.o,q=Q[qi];$("md").querySelectorAll(".qo button").forEach((b,j)=>{b.disabled=true;if(qo[j]===q[1])b.classList.add("good");else if(j===i)b.classList.add("bad")});if(qo[i]===q[1])qs++;else if(!qm.includes(q[1]))qm.push(q[1]);setTimeout(()=>{qi++;qn()},900);return}
+const fb=t.closest("[data-f]");if(fb&&fb.closest(".fl")){const x=D.find(y=>y.n===fb.dataset.f);if(x){det(x);$("md").querySelector(".bx").insertAdjacentHTML("afterbegin",'<button class="lk" data-a="bk">← Volver a mis resultados</button>')}return}
+if(a==="bk"){$("md").innerHTML=rh;return}
+if(a==="qa"||a==="qm"||a==="qe"){$("md").className="";pick(()=>{cat="Todas";vw=a==="qe"?"Empieza aquí":"Todas";lf=a==="qa"?3:0;if(a==="qm")xf=qm.slice()});window.scrollTo({top:0,behavior:"smooth"});return}
+if(a==="r")return quiz();if(a==="pa"||a==="p0"){$("md").querySelectorAll(".pc").forEach(i=>i.checked=a==="pa");pupd();return}if(a==="go")return pgo();if(!cur)return;
+if(a==="c")copy(F(cur.f));if(a==="f"){tg(S.f,cur.n);sv();tgl(a,t)}if(a==="d"){tg(S.d,cur.n);sv();tgl(a,t)}};
+$("md").onchange=()=>{if($("pn"))pupd()};
+new MutationObserver(()=>document.documentElement.classList.toggle("ml",$("md").classList.contains("on"))).observe($("md"),{attributes:true,attributeFilter:["class"]});
+$("bq").onclick=quiz;$("bp").onclick=pdlg;
+$("q").oninput=()=>{render();sug()};chips();render();
+let opener=null;
+document.addEventListener("click",e=>{if(e.target.closest("#md"))return;const o=e.target.closest("#bq,#bp,.c");opener=o?(o.id?{id:o.id}:{n:o.dataset.n}):null},true);
+function mark(){document.querySelectorAll(".act").forEach(x=>x.classList.remove("act"));if(!opener||!$("md").classList.contains("on"))return;const el=opener.id?$(opener.id):[...$("g").children].find(c=>c.dataset&&c.dataset.n===opener.n);if(el)el.classList.add("act")}
+new MutationObserver(mark).observe($("md"),{attributes:true,attributeFilter:["class"]});
+new MutationObserver(mark).observe($("g"),{childList:true});
 </script>
-</body>
-</html>
+<script>
+(function(){
+  const APP="coranimo-100-formulas",NAMES=new Set(D.map(x=>x.n));
+  let tm=null,orig=$("t").textContent;
+  function say(m){const t=$("t");clearTimeout(tm);t.textContent=m;t.classList.add("s");tm=setTimeout(()=>{t.classList.remove("s");setTimeout(()=>{t.textContent=orig},300)},2600)}
+  const two=n=>String(n).padStart(2,"0");
+  $("bsv").onclick=()=>{
+    if(!S.d.length&&!S.f.length){say("Aún no tienes progreso para guardar");return}
+    const d=new Date(),data={app:APP,version:1,guardado:d.toISOString(),aprendidas:S.d,favoritas:S.f};
+    try{
+      const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=document.createElement("a");
+      a.href=url;a.download="progreso-100-formulas-"+d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate())+".json";
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+      say("Progreso guardado ✔")
+    }catch(e){say("No pude guardar el archivo")}
+  };
+  $("bld").onclick=()=>$("fl").click();
+  $("fl").onchange=()=>{
+    const f=$("fl").files[0];$("fl").value="";if(!f)return;
+    if(f.size>1e6){say("Ese archivo no es de tu progreso");return}
+    const r=new FileReader();
+    r.onload=()=>{
+      try{
+        const o=JSON.parse(r.result);
+        if(!o||o.app!==APP||!Array.isArray(o.aprendidas)||!Array.isArray(o.favoritas))throw 0;
+        const ok=a=>a.filter(n=>typeof n==="string"&&NAMES.has(n));
+        S.d=[...new Set([...S.d,...ok(o.aprendidas)])];
+        S.f=[...new Set([...S.f,...ok(o.favoritas)])];
+        sv();prog();render();
+        say("Progreso cargado: "+S.d.length+(S.d.length===1?" aprendida":" aprendidas")+" y "+S.f.length+(S.f.length===1?" favorita":" favoritas"))
+      }catch(e){say("No pude leer ese archivo. Usa el que descargaste con “Guardar”")}
+    };
+    r.onerror=()=>say("No pude leer ese archivo");
+    r.readAsText(f)
+  };
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+})();
+</script>
+</body></html>
